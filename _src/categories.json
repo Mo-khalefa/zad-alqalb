@@ -1,0 +1,19 @@
+{
+  "site": {
+    "name": "زاد القلب",
+    "base": "https://mo-khalefa.github.io/apps/zad-alqalb/",
+    "tagline": "آية وحديث وحكمة، مع المصدر",
+    "desc": "زاد القلب: آية وحديث صحيح وحكمة كل يوم، كل منشور بصفحته وبمصدره. من Mo Khalefa Ai.",
+    "year": 2026,
+    "owner": "Mo Khalefa Ai",
+    "appsUrl": "https://mo-khalefa.github.io/apps/",
+    "wa": "https://wa.me/201094645454"
+  },
+  "categories": [
+    { "id": "ayat", "name": "آيات", "short": "آيات", "desc": "آية من كتاب الله مع تدبّر قصير", "accent": "#d9b96a" },
+    { "id": "hadith", "name": "أحاديث صحيحة", "short": "أحاديث", "desc": "حديث ثابت من الصحيحين وغيرهما", "accent": "#8fcbb2" },
+    { "id": "dua", "name": "أدعية", "short": "أدعية", "desc": "دعاء مأثور عن النبي ﷺ", "accent": "#b9a6e0" },
+    { "id": "adhkar", "name": "أذكار", "short": "أذكار", "desc": "أذكار الصباح والمساء وأذكار اليوم", "accent": "#8fb4e0" },
+    { "id": "hikma", "name": "حكم وأقوال", "short": "حكم", "desc": "حكمة أو قول مأثور مع بيان قائله", "accent": "#e0a97f" }
+  ]
+}

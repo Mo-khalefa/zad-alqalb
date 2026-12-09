@@ -1,0 +1,365 @@
+#!/usr/bin/env node
+/*
+ * يبني موقع «زاد القلب» من ملفات البيانات.
+ *
+ * إضافة منشور = بيانات فقط، من غير أي تعديل في الكود:
+ *   1) حط صورة الكارت في  _src/cards/<slug>.png   (1080×1350)
+ *   2) ضيف ملف           _src/posts/<slug>.json   (انسخ أي ملف موجود وعدّل)
+ *   3) شغّل              node _src/build.js
+ * تفاصيل الحقول في _src/README.md.
+ */
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+
+const HERE = __dirname;
+const SITE = path.join(HERE, '..');
+const { site, categories } = JSON.parse(fs.readFileSync(path.join(HERE, 'categories.json'), 'utf8'));
+const base = site.base.endsWith('/') ? site.base : site.base + '/';
+
+// ---------- helpers ----------
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const ar = (n) => String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+const abs = (p) => (/^https?:/i.test(p) ? p : base + String(p).replace(/^\//, ''));
+
+// ---------- data ----------
+const posts = fs
+  .readdirSync(path.join(HERE, 'posts'))
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => JSON.parse(fs.readFileSync(path.join(HERE, 'posts', f), 'utf8')))
+  .sort((a, b) => (b.day - a.day) || ((a.order || 0) - (b.order || 0)) || a.slug.localeCompare(b.slug));
+
+for (const p of posts) {
+  const c = categories.find((x) => x.id === p.category);
+  if (!c) throw new Error('قسم غير معروف في ' + p.slug + ': ' + p.category);
+  p.cat = c;
+  p.url = base + 'posts/' + p.slug + '/';
+  p.ogTitle = p.quote + (p.attribution ? ' — ' + p.attribution : '');
+}
+
+const byCat = categories.map((c) => ({ ...c, posts: posts.filter((p) => p.category === c.id) }));
+
+// ---------- design ----------
+const CSS = `
+:root{--bg:#0a0f0c;--bg2:#0d1411;--ink:#f4efe4;--muted:#9caa9f;--gold:#d9b96a;--gold-dim:#a98d47;--line:rgba(255,255,255,.09);--surface:rgba(255,255,255,.035);--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9;font-size:17px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:420px;background:radial-gradient(80% 100% at 50% 0%,rgba(217,185,106,.10),transparent 70%);pointer-events:none;z-index:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{position:relative;z-index:1;width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,.amiri{font-family:"Amiri","Noto Naskh Arabic",Georgia,serif;font-weight:700}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,15,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.05rem}
+.mark{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-family:"Amiri",serif;font-size:1.25rem;font-weight:700;color:#12180f;background:linear-gradient(145deg,#e7cd8b,#c9a44f);box-shadow:0 4px 14px rgba(217,185,106,.25)}
+.top nav{display:flex;gap:14px;font-size:.9rem;color:var(--muted)}
+.top nav a:hover{color:var(--gold)}
+/* hero */
+.hero{text-align:center;padding:54px 0 30px}
+.hero .kicker{display:inline-block;font-size:.78rem;letter-spacing:.14em;color:var(--gold);border:1px solid rgba(217,185,106,.35);border-radius:999px;padding:4px 14px;margin-bottom:18px}
+.hero h1{font-size:clamp(2.6rem,9vw,4.2rem);line-height:1.25;letter-spacing:.5px}
+.hero .tag{color:var(--gold);font-size:1.12rem;font-weight:600;margin-top:6px}
+.hero p.lead{max-width:520px;margin:14px auto 0;color:var(--muted);font-size:1rem}
+.rule{width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);margin:24px auto 0}
+/* chips */
+.chips{display:flex;gap:9px;overflow-x:auto;padding:16px 18px 18px;scrollbar-width:none;justify-content:center;flex-wrap:wrap}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.88rem;color:var(--ink);background:var(--surface);transition:border-color .15s,color .15s}
+.chip:hover{border-color:var(--gold-dim);color:var(--gold)}
+.chip b{color:var(--gold);font-weight:700;margin-inline-start:5px;font-size:.8rem}
+/* sections */
+section.cat{padding:26px 0 6px;scroll-margin-top:64px}
+.cat-h{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.cat-h h2{font-size:1.7rem;display:flex;align-items:center;gap:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:0 0 12px var(--accent)}
+.cat-h .n{font-size:.82rem;color:var(--muted);font-family:"Cairo",sans-serif}
+.cat-p{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .16s,border-color .16s,background .16s}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-3px);border-color:rgba(217,185,106,.45);background:rgba(255,255,255,.06);outline:none}
+.pcard .thumb{aspect-ratio:4/5;background:#0f1512;overflow:hidden}
+.pcard .thumb img{width:100%;height:100%;object-fit:cover}
+.pcard .body{padding:12px 13px 14px}
+.pcard .q{font-family:"Amiri",serif;font-size:1.06rem;line-height:1.75;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pcard .a{color:var(--accent);font-size:.8rem;margin-top:7px;font-weight:600}
+.empty{border:1px dashed var(--line);border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted);font-size:.9rem}
+/* post page */
+.post-wrap{max-width:720px;margin:0 auto;padding:22px 18px 10px;position:relative;z-index:1}
+.crumb{font-size:.85rem;color:var(--muted);margin-bottom:14px}
+.crumb a:hover{color:var(--gold)}
+.crumb span{margin:0 7px;color:#4b564d}
+.post-h{text-align:center;margin-bottom:18px}
+.badge{display:inline-block;font-size:.78rem;font-weight:700;color:#12180f;background:var(--accent);border-radius:999px;padding:3px 13px}
+.post-h h1{font-size:clamp(1.5rem,5vw,2rem);margin-top:12px;line-height:1.5}
+.cardimg{width:100%;max-width:460px;height:auto;margin:0 auto;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.dl{text-align:center;margin-top:9px;font-size:.82rem;color:var(--muted)}
+.dl a{border-bottom:1px dotted rgba(156,170,159,.5)}
+.dl a:hover{color:var(--gold)}
+.share{max-width:460px;margin:20px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px}
+.share h2{font-size:.98rem;font-family:"Cairo",sans-serif;text-align:center;margin-bottom:11px;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:9px;padding:13px 14px;border-radius:13px;font-family:inherit;font-size:1rem;font-weight:700;border:0;cursor:pointer;line-height:1.4;transition:filter .15s,background .15s}
+.btn svg{width:18px;height:18px;flex:0 0 auto;fill:currentColor}
+.btn.fb{background:linear-gradient(90deg,#e7cd8b,#c9a44f);color:#1a1408}
+.btn.fb:hover{filter:brightness(1.06)}
+.btn.wa{background:#1f9d55;color:#fff}
+.btn.wa:hover{filter:brightness(1.08)}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line);font-size:.92rem;padding:11px}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.hint{font-size:.8rem;color:var(--muted);text-align:center;margin-top:10px;line-height:1.7}
+.textbox{margin-top:22px}
+blockquote.quote{font-family:"Amiri",serif;font-size:clamp(1.3rem,4.4vw,1.65rem);line-height:2;text-align:center;color:var(--ink);background:linear-gradient(180deg,rgba(217,185,106,.07),rgba(217,185,106,.02));border:1px solid rgba(217,185,106,.18);border-radius:var(--radius);padding:22px 18px}
+blockquote.quote .attr{display:block;font-family:"Cairo",sans-serif;font-size:.86rem;color:var(--accent);margin-top:14px;font-weight:600}
+.comm{margin-top:18px;color:#dfe4dc;font-size:1.02rem;line-height:2}
+.tags{margin-top:14px;color:var(--muted);font-size:.86rem;word-spacing:2px}
+.srcbox{margin-top:22px;border-top:1px solid var(--line);padding-top:16px;font-size:.88rem;color:var(--muted);line-height:1.9}
+.srcbox b{color:var(--ink);font-weight:700}
+.srcbox a{color:var(--gold);border-bottom:1px dotted rgba(217,185,106,.45)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:26px auto 0;font-size:.87rem;color:var(--muted)}
+.pn a{border-bottom:1px dotted rgba(156,170,159,.4);max-width:48%}
+.pn a:hover{color:var(--gold)}
+/* footer */
+footer{margin-top:44px;border-top:1px solid var(--line);padding:26px 18px 34px;text-align:center;color:var(--muted);font-size:.86rem;position:relative;z-index:1}
+footer .fb-brand{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);font-weight:700;margin-bottom:8px}
+footer .mark{width:26px;height:26px;border-radius:8px;font-size:.95rem}
+footer a.c{color:var(--ink);border-bottom:1px dotted rgba(244,239,228,.35)}
+footer a.c:hover{color:var(--gold)}
+footer .wa{display:inline-block;margin-top:10px;color:var(--muted);border-bottom:1px dotted rgba(156,170,159,.45)}
+footer .wa:hover{color:var(--gold)}
+
+.sharebar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 3px;border-radius:14px;color:#fff;font-size:.7rem;font-weight:700;font-family:inherit;border:0;cursor:pointer;text-align:center;line-height:1.35;text-decoration:none}
+.sb svg{width:20px;height:20px;fill:currentColor}
+.sb.wa{background:#1f9d55}.sb.tg{background:#2795c9}.sb.x{background:#15181c;border:1px solid rgba(255,255,255,.22)}.sb.fb{background:#1877f2}.sb.cp{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.sb:hover,.sb:focus-visible{filter:brightness(1.12);outline:none}
+`;
+
+const ICON_FB = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>`;
+const ICON_WA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`;
+const ICON_TG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>`;
+const ICON_X = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`;
+const ICON_LINK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4a5 5 0 0 0 0-10z"/></svg>`;
+
+// ---------- share row: واتساب / تيليجرام / X / فيسبوك / نسخ الرابط ----------
+const shareUrls = (url, text) => ({
+  wa: 'https://wa.me/?text=' + encodeURIComponent(text ? text + '\n' + url : url),
+  tg: 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text || ''),
+  x: 'https://x.com/intent/post?text=' + encodeURIComponent(text || '') + '&url=' + encodeURIComponent(url),
+  fb: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url),
+});
+const shareBar = (url, text, heading, hint) => {
+  const l = shareUrls(url, text);
+  return `  <div class="share">
+    <h2>${heading}</h2>
+    <div class="sharebar">
+      <a class="sb wa" href="${esc(l.wa)}" target="_blank" rel="noopener">${ICON_WA}<span>واتساب</span></a>
+      <a class="sb tg" href="${esc(l.tg)}" target="_blank" rel="noopener">${ICON_TG}<span>تيليجرام</span></a>
+      <a class="sb x" href="${esc(l.x)}" target="_blank" rel="noopener">${ICON_X}<span>X</span></a>
+      <a class="sb fb" href="${esc(l.fb)}" target="_blank" rel="noopener">${ICON_FB}<span>فيسبوك</span></a>
+      <button class="sb cp" type="button" data-copy="${esc(url)}" data-label="انسخ الرابط">${ICON_LINK}<span>انسخ الرابط</span></button>
+    </div>
+    ${hint ? `<p class="hint">${hint}</p>` : ''}
+  </div>`;
+};
+
+const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap">`;
+
+const head = ({ title, desc, canonical, ogTitle, ogDesc, ogImage, ogW = 1200, ogH = 630, root }) => `<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${esc(canonical)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="${esc(ogTitle)}">
+<meta property="og:description" content="${esc(ogDesc)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${esc(abs(ogImage))}">
+<meta property="og:image:width" content="${ogW}">
+<meta property="og:image:height" content="${ogH}">
+<meta property="og:image:alt" content="${esc(ogTitle)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(ogTitle)}">
+<meta name="twitter:description" content="${esc(ogDesc)}">
+<meta name="twitter:image" content="${esc(abs(ogImage))}">
+<meta name="theme-color" content="#0a0f0c">
+<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+${FONTS}
+<style>${CSS}</style>`;
+
+const topbar = (root) => `<header class="top"><div class="in">
+  <a class="brand" href="${root}index.html"><span class="mark">ز</span><span>${esc(site.name)}</span></a>
+  <nav>${categories.map((c) => `<a href="${root}#${c.id}">${esc(c.short)}</a>`).join('')}</nav>
+</div></header>`;
+
+const footer = () => `<footer>
+  <div class="fb-brand"><span class="mark">ز</span> ${esc(site.name)}</div>
+  <div><a class="c" href="${esc(site.appsUrl)}"><span dir="ltr">© ${site.year} ${esc(site.owner)}</span></a> — كل الحقوق محفوظة.</div>
+  <a class="wa" href="${esc(site.wa)}" target="_blank" rel="noopener">يهمني رأيك</a>
+</footer>`;
+
+const copyScript = `<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  var t=b.querySelector('span')||b;
+  var label=b.getAttribute('data-label')||t.textContent;
+  var done=function(){t.textContent='اتنسخ ✓';setTimeout(function(){t.textContent=label;},2000);};
+  var fallback=function(){
+    var ta=document.createElement('textarea');
+    ta.value=b.getAttribute('data-copy');
+    ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,ta.value.length);
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}
+    document.body.removeChild(ta);
+    if(ok){done();}else{t.textContent='انسخه من شريط العنوان';}
+  };
+  b.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(b.getAttribute('data-copy')).then(done,fallback);}
+    else{fallback();}
+  });
+});
+</script>`;
+
+// ---------- landing ----------
+function buildIndex() {
+  const total = posts.length;
+  const chips = byCat
+    .map((c) => `<a class="chip" href="#${c.id}">${esc(c.short)}${c.posts.length ? `<b>${ar(c.posts.length)}</b>` : ''}</a>`)
+    .join('');
+
+  const sections = byCat
+    .map((c) => {
+      const cards = c.posts
+        .map(
+          (p) => `        <a class="pcard" href="posts/${esc(p.slug)}/">
+          <div class="thumb"><img src="posts/${esc(p.slug)}/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:${c.accent}"><p class="q">${esc(p.quote)}</p><p class="a">${esc(p.attribution)}</p></div>
+        </a>`
+        )
+        .join('\n');
+      const inner = c.posts.length
+        ? `<div class="grid">\n${cards}\n      </div>`
+        : `<p class="empty">القسم ده لسه فاضي — أول منشورات ${esc(c.name)} هينزل قريب إن شاء الله.</p>`;
+      return `    <section class="cat" id="${c.id}" style="--accent:${c.accent}">
+      <div class="cat-h"><h2><span class="dot"></span>${esc(c.name)}</h2><span class="n">${c.posts.length ? ar(c.posts.length) + ' منشور' : 'قريبًا'}</span></div>
+      <p class="cat-p">${esc(c.desc)}</p>
+      ${inner}
+    </section>`;
+    })
+    .join('\n');
+
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+${head({
+    title: `${site.name} | ${site.tagline}`,
+    desc: site.desc,
+    canonical: base,
+    ogTitle: `${site.name} — ${site.tagline}`,
+    ogDesc: site.desc,
+    ogImage: 'og.png',
+    root: '',
+  })}
+</head>
+<body>
+${topbar('')}
+<div class="wrap">
+  <div class="hero">
+    <span class="kicker">محتوى يومي بمصدره</span>
+    <h1>${esc(site.name)}</h1>
+    <div class="tag">${esc(site.tagline)}</div>
+    <p class="lead">آية تقرأها، حديث تتعلمه، وحكمة تسكن القلب. كل منشور في صفحته، وكل كلمة معاها مصدرها.</p>
+    <div class="rule"></div>
+  </div>
+  <nav class="chips">${chips}</nav>
+  <main>
+${sections}
+  </main>
+  ${shareBar(base, `${site.name} — ${site.tagline}`, 'شارك زاد القلب', 'كل منشور جوه صفحته، فتقدر تشارك الصفحة كلها أو أي منشور لوحده.')}
+</div>
+${footer()}
+</body>
+</html>
+`;
+}
+
+// ---------- post page ----------
+function buildPost(p) {
+  const i = posts.indexOf(p);
+  const newer = i > 0 ? posts[i - 1] : null;
+  const older = i < posts.length - 1 ? posts[i + 1] : null;
+  const fbShare = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(p.url);
+  const waShare = 'https://wa.me/?text=' + encodeURIComponent(p.caption + '\n\n' + p.url);
+
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+${head({
+    title: `${p.attribution || p.cat.name} | ${site.name}`,
+    desc: p.commentary || p.cat.desc,
+    canonical: p.url,
+    ogTitle: p.ogTitle,
+    ogDesc: p.commentary || p.cat.desc,
+    ogImage: p.url + 'card.png',
+    ogW: 1080,
+    ogH: 1350,
+    root: '../../',
+  })}
+</head>
+<body>
+${topbar('../../')}
+<div class="post-wrap" style="--accent:${p.cat.accent}">
+  <nav class="crumb"><a href="../../index.html">${esc(site.name)}</a><span>›</span><a href="../../index.html#${p.cat.id}">${esc(p.cat.name)}</a></nav>
+
+  <div class="post-h">
+    <span class="badge">${esc(p.cat.name)}</span>
+    <h1>${esc(p.attribution)}</h1>
+  </div>
+
+  <img class="cardimg" src="card.webp" alt="${esc(p.ogTitle)}" width="1080" height="1350">
+  <div class="dl"><a href="card.png" download>نزّل صورة الكارت</a></div>
+
+${shareBar(p.url, p.quote, 'شارك المنشور', 'الزرار بيفتح نافذة البوست في فيسبوك، وإنت اللي بتختار تنشر ولا تلغي.')}
+
+  <div class="textbox">
+    <blockquote class="quote">${esc(p.quote)}<span class="attr">${esc(p.attribution)}</span></blockquote>
+    ${p.commentary ? `<p class="comm">${esc(p.commentary)}</p>` : ''}
+    ${p.tags ? `<p class="tags">${esc(p.tags)}</p>` : ''}
+    <button class="btn ghost" type="button" data-copy="${esc(p.caption)}" data-label="انسخ نص المنشور كامل" style="margin-top:16px">انسخ نص المنشور كامل</button>
+  </div>
+
+  <div class="srcbox">
+    <div><b>المصدر:</b> ${esc(p.reference || '—')}</div>
+    ${p.source_url ? `<div style="margin-top:5px"><a href="${esc(p.source_url)}" target="_blank" rel="noopener">افتح المصدر اللي اتراجع منه</a>${p.source_url2 ? ` · <a href="${esc(p.source_url2)}" target="_blank" rel="noopener">رابط تاني</a>` : ''}</div>` : ''}
+  </div>
+
+  <nav class="pn">
+    <span>${newer ? `<a href="../${esc(newer.slug)}/">الأحدث: ${esc(newer.attribution)}</a>` : ''}</span>
+    <span>${older ? `<a href="../${esc(older.slug)}/">الأقدم: ${esc(older.attribution)}</a>` : ''}</span>
+  </div>
+</div>
+${footer()}
+${copyScript}
+</body>
+</html>
+`;
+}
+
+// ---------- write ----------
+fs.writeFileSync(path.join(SITE, 'index.html'), buildIndex(), 'utf8');
+for (const p of posts) {
+  const dir = path.join(SITE, 'posts', p.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  const card = path.join(HERE, 'cards', p.slug + '.png');
+  if (!fs.existsSync(card)) throw new Error('الكارت مش موجود: ' + card);
+  execFileSync('magick', [card, '-quality', '86', path.join(dir, 'card.webp')]);
+  execFileSync('magick', [card, '-resize', '440x550', '-quality', '82', path.join(dir, 'thumb.webp')]);
+  fs.copyFileSync(card, path.join(dir, 'card.png'));
+  fs.writeFileSync(path.join(dir, 'index.html'), buildPost(p), 'utf8');
+}
+console.log('built zad-alqalb: index.html + ' + posts.length + ' post pages');

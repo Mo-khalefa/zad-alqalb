@@ -218,7 +218,9 @@ footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outlin
 .vcard .p img{width:100%;height:100%;object-fit:cover}
 .vcard .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55));color:#fff}
 .vcard .play svg{width:42px;height:42px;fill:currentColor;opacity:.92;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
-.vcard .t{padding:10px 11px 12px;font-size:.92rem;line-height:1.6;font-weight:700}
+.vcard .t{padding:10px 11px 2px;font-size:.92rem;line-height:1.6;font-weight:700;display:block}
+.vcard .vt-src{display:block;padding:0 11px 12px;font-size:.76rem;color:var(--muted)}
+.vdur{position:absolute;inset-inline-start:6px;bottom:6px;background:rgba(0,0,0,.74);color:#fff;font-size:.7rem;padding:1px 7px;border-radius:999px}
 /* كارت الفيديو المميز جوه القسم */
 .vfeat{display:grid;grid-template-columns:104px 1fr;background:linear-gradient(180deg,rgba(217,185,106,.08),rgba(255,255,255,.03));border:1px solid rgba(217,185,106,.38);border-radius:var(--radius);overflow:hidden;margin-bottom:14px;transition:border-color .16s,transform .16s}
 .vfeat:hover,.vfeat:focus-visible{transform:translateY(-2px);border-color:var(--gold);outline:none}
@@ -352,6 +354,7 @@ function buildIndex() {
   const total = posts.length;
   const chips = byCat
     .map((c) => `<a class="chip" href="#${c.id}">${esc(c.short)}${c.posts.length ? `<b>${ar(c.posts.length)}</b>` : ''}</a>`)
+    .concat(videos.length ? `<a class="chip" href="#videos">فيديوهات<b>${ar(videos.length)}</b></a>` : '')
     .join('');
 
   const sections = byCat
@@ -381,6 +384,18 @@ function buildIndex() {
     })
     .join('\n');
 
+  const videosSection = videos.length
+    ? `    <details class="cat" id="videos" style="--accent:#d8a0a0">
+      <summary class="cat-h"><span class="dot"></span><span class="nm">فيديوهات</span><span class="n">${ar(videos.length)} فيديو</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
+      <p class="cat-p">الستة فيديوهات كلهم في مكان واحد — تشغّل أي واحد منهم هنا أو تشاركه.</p>
+      <div class="posts-inner">
+        <div class="vgrid">
+${videos.map((v) => `          <a class="vcard" href="videos/${esc(v.slug)}/"><span class="p"><img src="videos/${esc(v.slug)}/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vdur">${dur(v.duration_seconds)}</span></span><span class="t">${esc(v.title)}</span><span class="vt-src">${esc(v.cat.name)} · ${esc(v.sourceLine)}</span></a>`).join('\n')}
+        </div>
+      </div>
+    </details>`
+    : '';
+
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -408,6 +423,7 @@ ${topbar('')}
   <nav class="chips">${chips}</nav>
   <main>
 ${sections}
+${videosSection}
   </main>
   ${shareBar(base, `${site.name} — ${site.tagline}`, 'شارك زاد القلب', 'كل منشور جوه صفحته، فتقدر تشارك الصفحة كلها أو أي منشور لوحده.')}
 </div>

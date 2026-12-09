@@ -108,7 +108,18 @@ h1,h2,h3,.amiri{font-family:"Amiri","Noto Naskh Arabic",Georgia,serif;font-weigh
 /* sections */
 section.cat{padding:26px 0 6px;scroll-margin-top:64px}
 .cat-h{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
-.cat-h h2{font-size:1.7rem;display:flex;align-items:center;gap:10px}
+.cat-h h2{font-size:1.7rem}
+.tog{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:6px 0;color:inherit;font-family:inherit;font-size:1.7rem;font-weight:700;cursor:pointer;text-align:start;line-height:1.4}
+.tog:hover .nm{color:var(--gold)}
+.tog:focus-visible{outline:2px solid var(--gold-dim);outline-offset:4px;border-radius:8px}
+.tog .n{font-size:.82rem;color:var(--muted);font-family:"Cairo",sans-serif;font-weight:600;margin-inline-start:auto}
+.chev{display:flex;align-items:center;color:var(--muted);transition:color .15s}
+.chev svg{width:20px;height:20px;transition:transform .2s ease}
+.tog:hover .chev{color:var(--gold)}
+.tog[aria-expanded="false"] .chev svg{transform:rotate(-90deg)}
+.posts{display:grid;grid-template-rows:1fr;transition:grid-template-rows .22s ease}
+.posts.closed{grid-template-rows:0fr}
+.posts>.inner{overflow:hidden;min-height:0}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:0 0 12px var(--accent)}
 .cat-h .n{font-size:.82rem;color:var(--muted);font-family:"Cairo",sans-serif}
 .cat-p{color:var(--muted);font-size:.92rem;margin-bottom:16px}
@@ -240,6 +251,22 @@ const footer = () => `<footer>
 </footer>`;
 
 const copyScript = `<script>
+document.querySelectorAll('.tog').forEach(function(b){
+  b.addEventListener('click',function(){
+    var box=document.getElementById(b.getAttribute('aria-controls'));
+    var isOpen=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',String(!isOpen));
+    box.classList.toggle('closed',isOpen);
+  });
+});
+function openSection(id){
+  var b=document.querySelector('.tog[aria-controls="'+id+'-posts"]');
+  if(b&&b.getAttribute('aria-expanded')!=='true'){b.click();}
+}
+document.querySelectorAll('.chip').forEach(function(a){
+  a.addEventListener('click',function(){openSection(a.getAttribute('href').slice(1));});
+});
+if(location.hash){openSection(location.hash.slice(1));}
 document.querySelectorAll('[data-copy]').forEach(function(b){
   var t=b.querySelector('span')||b;
   var label=b.getAttribute('data-label')||t.textContent;
@@ -268,6 +295,7 @@ function buildIndex() {
     .map((c) => `<a class="chip" href="#${c.id}">${esc(c.short)}${c.posts.length ? `<b>${ar(c.posts.length)}</b>` : ''}</a>`)
     .join('');
 
+  const firstPopulated = (byCat.find((c) => c.posts.length) || byCat[0]).id;
   const sections = byCat
     .map((c) => {
       const cards = c.posts
@@ -281,10 +309,13 @@ function buildIndex() {
       const inner = c.posts.length
         ? `<div class="grid">\n${cards}\n      </div>`
         : `<p class="empty">القسم متجهز — <b>${esc(c.name)}</b> هتنزل هنا أول ما المحتوى يوصل.</p>`;
+      const open = c.id === firstPopulated;
       return `    <section class="cat" id="${c.id}" style="--accent:${c.accent}">
-      <div class="cat-h"><h2><span class="dot"></span>${esc(c.name)}</h2><span class="n">${c.posts.length ? ar(c.posts.length) + ' منشور' : 'قريبًا'}</span></div>
+      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="${open}" aria-controls="${c.id}-posts"><span class="dot"></span><span class="nm">${esc(c.name)}</span><span class="n">${c.posts.length ? ar(c.posts.length) + ' منشور' : 'قريبًا'}</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
       <p class="cat-p">${esc(c.desc)}</p>
+      <div class="posts${open ? '' : ' closed'}" id="${c.id}-posts"><div class="inner">
       ${inner}
+      </div></div>
     </section>`;
     })
     .join('\n');

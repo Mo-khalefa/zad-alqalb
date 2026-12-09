@@ -15,35 +15,65 @@
       "name": "آيات",
       "short": "آيات",
       "desc": "آية من كتاب الله مع تدبّر قصير",
-      "accent": "#d9b96a"
+      "accent": "#d9b96a",
+      "aliases": [
+        "ayah",
+        "ayat"
+      ]
     },
     {
       "id": "hadith",
       "name": "أحاديث صحيحة",
       "short": "أحاديث",
       "desc": "حديث ثابت من الصحيحين وغيرهما",
-      "accent": "#8fcbb2"
+      "accent": "#8fcbb2",
+      "aliases": [
+        "hadiths"
+      ]
     },
     {
       "id": "dua",
       "name": "أدعية",
       "short": "أدعية",
       "desc": "دعاء مأثور عن النبي ﷺ",
-      "accent": "#b9a6e0"
+      "accent": "#b9a6e0",
+      "aliases": [
+        "duaa",
+        "adia"
+      ]
     },
     {
       "id": "adhkar",
       "name": "أذكار",
       "short": "أذكار",
       "desc": "أذكار الصباح والمساء وأذكار اليوم",
-      "accent": "#8fb4e0"
+      "accent": "#8fb4e0",
+      "aliases": [
+        "dhikr",
+        "azkar"
+      ]
     },
     {
       "id": "hikma",
       "name": "حكم وأقوال",
       "short": "حكم",
       "desc": "حكمة أو قول مأثور مع بيان قائله",
-      "accent": "#e0a97f"
+      "accent": "#e0a97f",
+      "aliases": [
+        "hikam"
+      ]
+    },
+    {
+      "id": "mawiza",
+      "name": "مواعظ",
+      "short": "مواعظ",
+      "desc": "موعظة قصيرة تلمس القلب",
+      "accent": "#9fb98f",
+      "aliases": [
+        "mawiza",
+        "mawaiz",
+        "maw3iza"
+      ]
     }
   ]
 }

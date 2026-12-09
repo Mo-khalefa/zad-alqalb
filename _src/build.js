@@ -27,7 +27,7 @@ const abs = (p) => (/^https?:/i.test(p) ? p : base + String(p).replace(/^\//, ''
 const contentFile = path.join(HERE, 'content.json');
 const catOf = (v) => {
   const t = String(v || '').trim();
-  return categories.find((c) => c.id === t || c.name === t || c.short === t) ||
+  return categories.find((c) => c.id === t || c.name === t || c.short === t || (c.aliases || []).includes(t)) ||
          categories.find((c) => t && (c.name.includes(t) || t.includes(c.name))) ||
          categories[0];
 };
@@ -39,20 +39,21 @@ if (fs.existsSync(contentFile)) {
   posts = list.map((r, i) => {
     const cat = catOf(r.type || r.category || r.label);
     const src = r.url || r.source_url || '';
+    const bodyTxt = Array.isArray(r.body) ? r.body.join('\n') : (r.body || r.quote || '');
     return {
       slug: r.slug,
       category: cat.id,
       day: Number(r.day || 0) || (100000 - i),
       order: Number(r.order || 0) || i,
       title: r.title || '',
-      quote: r.body || r.quote || r.title || '',
-      attribution: r.ref || r.label || r.source_line || '',
-      commentary: r.commentary || '',
+      quote: bodyTxt,
+      attribution: r.source_line || r.label || '',
+      commentary: r.reflection || r.commentary || '',
       tags: r.tags || '',
-      caption: r.post_text || r.caption || r.body || '',
-      reference: r.source_line || r.reference || r.ref || '',
+      caption: r.post_text || bodyTxt,
+      reference: r.ref || r.source_line || '',
       source_url: /^https?:/i.test(src) && !/mo-khalefa\.github\.io/.test(src) ? src : '',
-      source_url2: '',
+      source_url2: /^https?:/i.test(r.url2 || '') ? r.url2 : '',
       image: r.image || '',
       note: r.note || '',
     };
@@ -159,7 +160,7 @@ section.cat{padding:26px 0 6px;scroll-margin-top:64px}
 .btn.ghost:hover{background:rgba(255,255,255,.12)}
 .hint{font-size:.8rem;color:var(--muted);text-align:center;margin-top:10px;line-height:1.7}
 .textbox{margin-top:22px}
-blockquote.quote{font-family:"Amiri",serif;font-size:clamp(1.3rem,4.4vw,1.65rem);line-height:2;text-align:center;color:var(--ink);background:linear-gradient(180deg,rgba(217,185,106,.07),rgba(217,185,106,.02));border:1px solid rgba(217,185,106,.18);border-radius:var(--radius);padding:22px 18px}
+blockquote.quote{font-family:"Amiri",serif;font-size:clamp(1.3rem,4.4vw,1.65rem);line-height:2;text-align:center;white-space:pre-line;color:var(--ink);background:linear-gradient(180deg,rgba(217,185,106,.07),rgba(217,185,106,.02));border:1px solid rgba(217,185,106,.18);border-radius:var(--radius);padding:22px 18px}
 blockquote.quote .attr{display:block;font-family:"Cairo",sans-serif;font-size:.86rem;color:var(--accent);margin-top:14px;font-weight:600}
 .comm{margin-top:18px;color:#dfe4dc;font-size:1.02rem;line-height:2}
 .tags{margin-top:14px;color:var(--muted);font-size:.86rem;word-spacing:2px}
@@ -422,7 +423,7 @@ fs.writeFileSync(path.join(SITE, 'index.html'), buildIndex(), 'utf8');
 for (const p of posts) {
   const dir = path.join(SITE, 'posts', p.slug);
   fs.mkdirSync(dir, { recursive: true });
-  const card = path.join(HERE, 'cards', p.image || p.slug + '.png');
+  const card = path.join(HERE, 'cards', path.basename(p.image || p.slug + '.png'));
   if (!fs.existsSync(card)) throw new Error('الكارت مش موجود: ' + card);
   execFileSync('magick', [card, '-quality', '86', path.join(dir, 'card.webp')]);
   execFileSync('magick', [card, '-resize', '440x550', '-quality', '82', path.join(dir, 'thumb.webp')]);

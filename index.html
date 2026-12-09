@@ -107,7 +107,7 @@ section.cat{padding:26px 0 6px;scroll-margin-top:64px}
 .btn.ghost:hover{background:rgba(255,255,255,.12)}
 .hint{font-size:.8rem;color:var(--muted);text-align:center;margin-top:10px;line-height:1.7}
 .textbox{margin-top:22px}
-blockquote.quote{font-family:"Amiri",serif;font-size:clamp(1.3rem,4.4vw,1.65rem);line-height:2;text-align:center;color:var(--ink);background:linear-gradient(180deg,rgba(217,185,106,.07),rgba(217,185,106,.02));border:1px solid rgba(217,185,106,.18);border-radius:var(--radius);padding:22px 18px}
+blockquote.quote{font-family:"Amiri",serif;font-size:clamp(1.3rem,4.4vw,1.65rem);line-height:2;text-align:center;white-space:pre-line;color:var(--ink);background:linear-gradient(180deg,rgba(217,185,106,.07),rgba(217,185,106,.02));border:1px solid rgba(217,185,106,.18);border-radius:var(--radius);padding:22px 18px}
 blockquote.quote .attr{display:block;font-family:"Cairo",sans-serif;font-size:.86rem;color:var(--accent);margin-top:14px;font-weight:600}
 .comm{margin-top:18px;color:#dfe4dc;font-size:1.02rem;line-height:2}
 .tags{margin-top:14px;color:var(--muted);font-size:.86rem;word-spacing:2px}
@@ -136,7 +136,7 @@ footer .wa:hover{color:var(--gold)}
 <body>
 <header class="top"><div class="in">
   <a class="brand" href="index.html"><span class="mark">ز</span><span>زاد القلب</span></a>
-  <nav><a href="#ayat">آيات</a><a href="#hadith">أحاديث</a><a href="#dua">أدعية</a><a href="#adhkar">أذكار</a><a href="#hikma">حكم</a></nav>
+  <nav><a href="#ayat">آيات</a><a href="#hadith">أحاديث</a><a href="#dua">أدعية</a><a href="#adhkar">أذكار</a><a href="#hikma">حكم</a><a href="#mawiza">مواعظ</a></nav>
 </div></header>
 <div class="wrap">
   <div class="hero">
@@ -146,40 +146,56 @@ footer .wa:hover{color:var(--gold)}
     <p class="lead">آية تقرأها، حديث تتعلمه، وحكمة تسكن القلب. كل منشور في صفحته، وكل كلمة معاها مصدرها.</p>
     <div class="rule"></div>
   </div>
-  <nav class="chips"><a class="chip" href="#ayat">آيات<b>٧</b></a><a class="chip" href="#hadith">أحاديث<b>٧</b></a><a class="chip" href="#dua">أدعية</a><a class="chip" href="#adhkar">أذكار</a><a class="chip" href="#hikma">حكم<b>٧</b></a></nav>
+  <nav class="chips"><a class="chip" href="#ayat">آيات<b>١١</b></a><a class="chip" href="#hadith">أحاديث<b>٧</b></a><a class="chip" href="#dua">أدعية<b>٤</b></a><a class="chip" href="#adhkar">أذكار<b>٤</b></a><a class="chip" href="#hikma">حكم<b>١٢</b></a><a class="chip" href="#mawiza">مواعظ<b>٢</b></a></nav>
   <main>
     <section class="cat" id="ayat" style="--accent:#d9b96a">
-      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="true" aria-controls="ayat-posts"><span class="dot"></span><span class="nm">آيات</span><span class="n">٧ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
+      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="true" aria-controls="ayat-posts"><span class="dot"></span><span class="nm">آيات</span><span class="n">١١ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
       <p class="cat-p">آية من كتاب الله مع تدبّر قصير</p>
       <div class="posts" id="ayat-posts"><div class="inner">
       <div class="grid">
-        <a class="pcard" href="posts/d7-ayah/">
-          <div class="thumb"><img src="posts/d7-ayah/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#d9b96a"><p class="q">﴿فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ﴾</p><p class="a">سورة البقرة: ١٥٢</p></div>
+        <a class="pcard" href="posts/ayah-01/">
+          <div class="thumb"><img src="posts/ayah-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#d9b96a"><p class="q">مع العسر يسر</p><p class="a">سورة الشرح: ٥-٦</p></div>
         </a>
-        <a class="pcard" href="posts/d6-ayah/">
-          <div class="thumb"><img src="posts/d6-ayah/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#d9b96a"><p class="q">﴿وَٱلَّذِينَ جَٰهَدُوا۟ فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ۚ وَإِنَّ ٱللَّهَ لَمَعَ ٱلْمُحْسِنِينَ﴾</p><p class="a">سورة العنكبوت: ٦٩</p></div>
+        <a class="pcard" href="posts/ayah-02/">
+          <div class="thumb"><img src="posts/ayah-02/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#d9b96a"><p class="q">بذكر الله تطمئن القلوب</p><p class="a">سورة الرعد: ٢٨</p></div>
         </a>
-        <a class="pcard" href="posts/d5-ayah/">
-          <div class="thumb"><img src="posts/d5-ayah/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#d9b96a"><p class="q">﴿قُلْ يَٰعِبَادِىَ ٱلَّذِينَ أَسْرَفُوا۟ عَلَىٰٓ أَنفُسِهِمْ لَا تَقْنَطُوا۟ مِن رَّحْمَةِ ٱللَّهِ ۚ إِنَّ ٱللَّهَ يَغْفِرُ ٱلذُّنُوبَ جَمِيعًا ۚ إِنَّهُۥ هُوَ ٱلْغَفُورُ ٱلرَّحِيمُ﴾</p><p class="a">سورة الزمر: ٥٣</p></div>
+        <a class="pcard" href="posts/ayah-03/">
+          <div class="thumb"><img src="posts/ayah-03/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#d9b96a"><p class="q">لا تهنوا ولا تحزنوا</p><p class="a">سورة آل عمران: ١٣٩</p></div>
         </a>
-        <a class="pcard" href="posts/d4-ayah/">
-          <div class="thumb"><img src="posts/d4-ayah/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#d9b96a"><p class="q">﴿وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥٓ ۚ إِنَّ ٱللَّهَ بَٰلِغُ أَمْرِهِۦ ۚ قَدْ جَعَلَ ٱللَّهُ لِكُلِّ شَىْءٍۢ قَدْرًۭا﴾</p><p class="a">سورة الطلاق: ٣</p></div>
+        <a class="pcard" href="posts/ayah-04/">
+          <div class="thumb"><img src="posts/ayah-04/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#d9b96a"><p class="q">ومن يتوكل على الله فهو حسبه</p><p class="a">سورة الطلاق: ٣</p></div>
         </a>
-        <a class="pcard" href="posts/d3-ayah/">
-          <div class="thumb"><img src="posts/d3-ayah/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#d9b96a"><p class="q">﴿وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ وَأَنتُمُ ٱلْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ﴾</p><p class="a">سورة آل عمران: ١٣٩</p></div>
+        <a class="pcard" href="posts/ayah-05/">
+          <div class="thumb"><img src="posts/ayah-05/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#d9b96a"><p class="q">لا تقنطوا من رحمة الله</p><p class="a">سورة الزمر: ٥٣</p></div>
         </a>
-        <a class="pcard" href="posts/d2-ayah/">
-          <div class="thumb"><img src="posts/d2-ayah/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#d9b96a"><p class="q">﴿ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ﴾</p><p class="a">سورة الرعد: ٢٨</p></div>
+        <a class="pcard" href="posts/ayah-06/">
+          <div class="thumb"><img src="posts/ayah-06/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#d9b96a"><p class="q">والذين جاهدوا فينا</p><p class="a">سورة العنكبوت: ٦٩</p></div>
         </a>
-        <a class="pcard" href="posts/d1-ayah/">
-          <div class="thumb"><img src="posts/d1-ayah/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#d9b96a"><p class="q">﴿فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا﴾ ﴿إِنَّ مَعَ ٱلْعُسْرِ يُسْرًۭا﴾</p><p class="a">سورة الشرح: ٥-٦</p></div>
+        <a class="pcard" href="posts/ayah-07/">
+          <div class="thumb"><img src="posts/ayah-07/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#d9b96a"><p class="q">فاذكروني أذكركم</p><p class="a">سورة البقرة: ١٥٢</p></div>
+        </a>
+        <a class="pcard" href="posts/ayah-08/">
+          <div class="thumb"><img src="posts/ayah-08/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#d9b96a"><p class="q">لئن شكرتم لأزيدنكم</p><p class="a">سورة إبراهيم: ٧</p></div>
+        </a>
+        <a class="pcard" href="posts/ayah-09/">
+          <div class="thumb"><img src="posts/ayah-09/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#d9b96a"><p class="q">وإن يمسسك الله بضر</p><p class="a">سورة الأنعام: ١٧</p></div>
+        </a>
+        <a class="pcard" href="posts/ayah-10/">
+          <div class="thumb"><img src="posts/ayah-10/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#d9b96a"><p class="q">ادعوني أستجب لكم</p><p class="a">سورة غافر: ٦٠</p></div>
+        </a>
+        <a class="pcard" href="posts/ayah-11/">
+          <div class="thumb"><img src="posts/ayah-11/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#d9b96a"><p class="q">إلا ليعبدون</p><p class="a">سورة الذاريات: ٥٦</p></div>
         </a>
       </div>
       </div></div>
@@ -189,83 +205,153 @@ footer .wa:hover{color:var(--gold)}
       <p class="cat-p">حديث ثابت من الصحيحين وغيرهما</p>
       <div class="posts closed" id="hadith-posts"><div class="inner">
       <div class="grid">
-        <a class="pcard" href="posts/d7-hadith/">
-          <div class="thumb"><img src="posts/d7-hadith/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#8fcbb2"><p class="q">قال رسول الله ﷺ: «اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ»</p><p class="a">صحيح البخاري: ١٤١٧</p></div>
+        <a class="pcard" href="posts/hadith-01/">
+          <div class="thumb"><img src="posts/hadith-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#8fcbb2"><p class="q">من أحب لأخيه ما يحب لنفسه</p><p class="a">صحيح البخاري: ١٣</p></div>
         </a>
-        <a class="pcard" href="posts/d6-hadith/">
-          <div class="thumb"><img src="posts/d6-hadith/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#8fcbb2"><p class="q">قال رسول الله ﷺ: «مَنْ دَعَا إِلَى هُدًى كَانَ لَهُ مِنَ الأَجْرِ مِثْلُ أُجُورِ مَنْ تَبِعَهُ لاَ يَنْقُصُ ذَلِكَ مِنْ أُجُورِهِمْ شَيْئًا وَمَنْ دَعَا إِلَى ضَلاَلَةٍ كَانَ عَلَيْهِ مِنَ الإِثْمِ مِثْلُ آثَامِ مَنْ تَبِعَهُ لاَ يَنْقُصُ ذَلِكَ مِنْ آثَامِهِمْ شَيْئًا»</p><p class="a">صحيح مسلم: ٢٦٧٤</p></div>
+        <a class="pcard" href="posts/hadith-02/">
+          <div class="thumb"><img src="posts/hadith-02/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#8fcbb2"><p class="q">خيركم من تعلم القرآن وعلمه</p><p class="a">صحيح البخاري: ٥٠٢٧</p></div>
         </a>
-        <a class="pcard" href="posts/d5-hadith/">
-          <div class="thumb"><img src="posts/d5-hadith/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#8fcbb2"><p class="q">قال رسول الله ﷺ: «إِنَّ اللَّهَ لَمَّا قَضَى الْخَلْقَ كَتَبَ عِنْدَهُ فَوْقَ عَرْشِهِ إِنَّ رَحْمَتِي سَبَقَتْ غَضَبِي»</p><p class="a">صحيح البخاري: ٧٤٢٢</p></div>
+        <a class="pcard" href="posts/hadith-03/">
+          <div class="thumb"><img src="posts/hadith-03/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#8fcbb2"><p class="q">ليس الشديد بالصرعة</p><p class="a">صحيح البخاري: ٦١١٤</p></div>
         </a>
-        <a class="pcard" href="posts/d4-hadith/">
-          <div class="thumb"><img src="posts/d4-hadith/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#8fcbb2"><p class="q">قال رسول الله ﷺ: «يَسِّرُوا وَلاَ تُعَسِّرُوا، وَبَشِّرُوا وَلاَ تُنَفِّرُوا»</p><p class="a">صحيح البخاري: ٦٩</p></div>
+        <a class="pcard" href="posts/hadith-04/">
+          <div class="thumb"><img src="posts/hadith-04/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#8fcbb2"><p class="q">يسروا ولا تعسروا</p><p class="a">صحيح البخاري: ٦٩</p></div>
         </a>
-        <a class="pcard" href="posts/d3-hadith/">
-          <div class="thumb"><img src="posts/d3-hadith/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#8fcbb2"><p class="q">قال رسول الله ﷺ: «لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ»</p><p class="a">صحيح البخاري: ٦١١٤</p></div>
+        <a class="pcard" href="posts/hadith-05/">
+          <div class="thumb"><img src="posts/hadith-05/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#8fcbb2"><p class="q">رحمة الله سبقت غضبه</p><p class="a">صحيح البخاري: ٧٤٢٢</p></div>
         </a>
-        <a class="pcard" href="posts/d2-hadith/">
-          <div class="thumb"><img src="posts/d2-hadith/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#8fcbb2"><p class="q">قال رسول الله ﷺ: «خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»</p><p class="a">صحيح البخاري: ٥٠٢٧</p></div>
+        <a class="pcard" href="posts/hadith-06/">
+          <div class="thumb"><img src="posts/hadith-06/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#8fcbb2"><p class="q">من دعا إلى هدى</p><p class="a">صحيح مسلم: ٢٦٧٤</p></div>
         </a>
-        <a class="pcard" href="posts/d1-hadith/">
-          <div class="thumb"><img src="posts/d1-hadith/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#8fcbb2"><p class="q">قال رسول الله ﷺ: «لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»</p><p class="a">صحيح البخاري: ١٣</p></div>
+        <a class="pcard" href="posts/hadith-07/">
+          <div class="thumb"><img src="posts/hadith-07/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#8fcbb2"><p class="q">اتقوا النار ولو بشق تمرة</p><p class="a">صحيح البخاري: ١٤١٧</p></div>
         </a>
       </div>
       </div></div>
     </section>
     <section class="cat" id="dua" style="--accent:#b9a6e0">
-      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="false" aria-controls="dua-posts"><span class="dot"></span><span class="nm">أدعية</span><span class="n">قريبًا</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
+      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="false" aria-controls="dua-posts"><span class="dot"></span><span class="nm">أدعية</span><span class="n">٤ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
       <p class="cat-p">دعاء مأثور عن النبي ﷺ</p>
       <div class="posts closed" id="dua-posts"><div class="inner">
-      <p class="empty">القسم متجهز — <b>أدعية</b> هتنزل هنا أول ما المحتوى يوصل.</p>
+      <div class="grid">
+        <a class="pcard" href="posts/dua-01/">
+          <div class="thumb"><img src="posts/dua-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#b9a6e0"><p class="q">دعاء ذي النون</p><p class="a">سورة الأنبياء: ٨٧</p></div>
+        </a>
+        <a class="pcard" href="posts/dua-02/">
+          <div class="thumb"><img src="posts/dua-02/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#b9a6e0"><p class="q">حسنة الدنيا والآخرة</p><p class="a">سورة البقرة: ٢٠١</p></div>
+        </a>
+        <a class="pcard" href="posts/dua-03/">
+          <div class="thumb"><img src="posts/dua-03/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#b9a6e0"><p class="q">الهدى والتقى والعفاف والغنى</p><p class="a">صحيح مسلم: ٢٧٢١</p></div>
+        </a>
+        <a class="pcard" href="posts/dua-04/">
+          <div class="thumb"><img src="posts/dua-04/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#b9a6e0"><p class="q">أعوذ بك من الهم والحزن</p><p class="a">صحيح البخاري: ٦٣٦٩</p></div>
+        </a>
+      </div>
       </div></div>
     </section>
     <section class="cat" id="adhkar" style="--accent:#8fb4e0">
-      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="false" aria-controls="adhkar-posts"><span class="dot"></span><span class="nm">أذكار</span><span class="n">قريبًا</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
+      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="false" aria-controls="adhkar-posts"><span class="dot"></span><span class="nm">أذكار</span><span class="n">٤ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
       <p class="cat-p">أذكار الصباح والمساء وأذكار اليوم</p>
       <div class="posts closed" id="adhkar-posts"><div class="inner">
-      <p class="empty">القسم متجهز — <b>أذكار</b> هتنزل هنا أول ما المحتوى يوصل.</p>
+      <div class="grid">
+        <a class="pcard" href="posts/dhikr-01/">
+          <div class="thumb"><img src="posts/dhikr-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#8fb4e0"><p class="q">أمسينا وأمسى الملك لله</p><p class="a">صحيح مسلم: ٢٧٢٣</p></div>
+        </a>
+        <a class="pcard" href="posts/dhikr-02/">
+          <div class="thumb"><img src="posts/dhikr-02/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#8fb4e0"><p class="q">باسمك اللهم أموت وأحيا</p><p class="a">صحيح البخاري: ٦٣٢٤</p></div>
+        </a>
+        <a class="pcard" href="posts/dhikr-03/">
+          <div class="thumb"><img src="posts/dhikr-03/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#8fb4e0"><p class="q">سبحانك اللهم ربي</p><p class="a">صحيح مسلم: ٢٧١٤</p></div>
+        </a>
+        <a class="pcard" href="posts/dhikr-04/">
+          <div class="thumb"><img src="posts/dhikr-04/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#8fb4e0"><p class="q">سبحان الله وبحمده</p><p class="a">صحيح مسلم: ٢٦٩١</p></div>
+        </a>
+      </div>
       </div></div>
     </section>
     <section class="cat" id="hikma" style="--accent:#e0a97f">
-      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="false" aria-controls="hikma-posts"><span class="dot"></span><span class="nm">حكم وأقوال</span><span class="n">٧ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
+      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="false" aria-controls="hikma-posts"><span class="dot"></span><span class="nm">حكم وأقوال</span><span class="n">١٢ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
       <p class="cat-p">حكمة أو قول مأثور مع بيان قائله</p>
       <div class="posts closed" id="hikma-posts"><div class="inner">
       <div class="grid">
-        <a class="pcard" href="posts/d7-hikma/">
-          <div class="thumb"><img src="posts/d7-hikma/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#e0a97f"><p class="q">مَا حَكَّ جِلْدَك مِثْلُ ظِفْرِكَ فَتَوَلَّ أنْتَ جَمِيعَ أَمْرِكَ</p><p class="a">الإمام الشافعي — ديوانه</p></div>
+        <a class="pcard" href="posts/hikma-01/">
+          <div class="thumb"><img src="posts/hikma-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#e0a97f"><p class="q">إضاعة الوقت</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
         </a>
-        <a class="pcard" href="posts/d6-hikma/">
-          <div class="thumb"><img src="posts/d6-hikma/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#e0a97f"><p class="q">«أول العلم الصمت والثاني الإستماع له وحفظه والثالث العمل به والرابع نشره وتعليمه»</p><p class="a">سفيان الثوري</p></div>
+        <a class="pcard" href="posts/hikma-02/">
+          <div class="thumb"><img src="posts/hikma-02/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#e0a97f"><p class="q">إنما أنت أيام</p><p class="a">الحسن البصري — العقد الفريد</p></div>
         </a>
-        <a class="pcard" href="posts/d5-hikma/">
-          <div class="thumb"><img src="posts/d5-hikma/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#e0a97f"><p class="q">«الدنيا من أولها إلى آخرها لا تساوي غمَ ساعة، فكيف بغمِّ العمر؟»</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
+        <a class="pcard" href="posts/hikma-03/">
+          <div class="thumb"><img src="posts/hikma-03/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#e0a97f"><p class="q">دع الأيام</p><p class="a">الإمام الشافعي — ديوانه</p></div>
         </a>
-        <a class="pcard" href="posts/d4-hikma/">
-          <div class="thumb"><img src="posts/d4-hikma/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#e0a97f"><p class="q">«أعظم الربح في الدنيا أن تشغل نفسك كل وقت بما هو أولى بها، وأنفع لها في معادها»</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
+        <a class="pcard" href="posts/hikma-04/">
+          <div class="thumb"><img src="posts/hikma-04/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#e0a97f"><p class="q">أعظم الربح</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
         </a>
-        <a class="pcard" href="posts/d3-hikma/">
-          <div class="thumb"><img src="posts/d3-hikma/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#e0a97f"><p class="q">دَعِ الأَيَّامَ تَفْعَل مَا تَشَاءُ وطب نفساً إذا حكمَ القضاءُ وَلا تَجْزَعْ لحادثة الليالي فما لحوادثِ الدنيا بقاءُ وكنْ رجلاً على الأهوالِ جلداً وشيمتكَ السَّمَاحَةُ والوفاءُ</p><p class="a">الإمام الشافعي — ديوانه</p></div>
+        <a class="pcard" href="posts/hikma-05/">
+          <div class="thumb"><img src="posts/hikma-05/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#e0a97f"><p class="q">الدنيا لا تساوي غم ساعة</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
         </a>
-        <a class="pcard" href="posts/d2-hikma/">
-          <div class="thumb"><img src="posts/d2-hikma/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#e0a97f"><p class="q">«يا ابن آدم إنما أنت أيام، كلما ذهب يوم ذهب بعضك»</p><p class="a">الحسن البصري — العقد الفريد</p></div>
+        <a class="pcard" href="posts/hikma-06/">
+          <div class="thumb"><img src="posts/hikma-06/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#e0a97f"><p class="q">بشهوة ساعة</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
         </a>
-        <a class="pcard" href="posts/d1-hikma/">
-          <div class="thumb"><img src="posts/d1-hikma/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:#e0a97f"><p class="q">«إضاعة الوقت أشد من الموت؛ لأن إضاعة الوقت تقطعك عن الله والدار الآخرة، والموت يقطعك عن الدنيا وأهلها»</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
+        <a class="pcard" href="posts/hikma-07/">
+          <div class="thumb"><img src="posts/hikma-07/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#e0a97f"><p class="q">ما حك جلدك مثل ظفرك</p><p class="a">الإمام الشافعي — ديوانه</p></div>
+        </a>
+        <a class="pcard" href="posts/hikma-08/">
+          <div class="thumb"><img src="posts/hikma-08/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#e0a97f"><p class="q">الستر</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
+        </a>
+        <a class="pcard" href="posts/hikma-09/">
+          <div class="thumb"><img src="posts/hikma-09/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#e0a97f"><p class="q">قبل اللقاء</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
+        </a>
+        <a class="pcard" href="posts/hikma-10/">
+          <div class="thumb"><img src="posts/hikma-10/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#e0a97f"><p class="q">إذا خفته أنست به</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
+        </a>
+        <a class="pcard" href="posts/hikma-11/">
+          <div class="thumb"><img src="posts/hikma-11/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#e0a97f"><p class="q">العلم والعمل</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
+        </a>
+        <a class="pcard" href="posts/hikma-12/">
+          <div class="thumb"><img src="posts/hikma-12/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#e0a97f"><p class="q">متجر السكوت</p><p class="a">الإمام الشافعي — ديوانه</p></div>
+        </a>
+      </div>
+      </div></div>
+    </section>
+    <section class="cat" id="mawiza" style="--accent:#9fb98f">
+      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="false" aria-controls="mawiza-posts"><span class="dot"></span><span class="nm">مواعظ</span><span class="n">٢ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
+      <p class="cat-p">موعظة قصيرة تلمس القلب</p>
+      <div class="posts closed" id="mawiza-posts"><div class="inner">
+      <div class="grid">
+        <a class="pcard" href="posts/mawiza-01/">
+          <div class="thumb"><img src="posts/mawiza-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#9fb98f"><p class="q">كن في الدنيا كأنك غريب</p><p class="a">صحيح البخاري: ٦٤١٦</p></div>
+        </a>
+        <a class="pcard" href="posts/mawiza-02/">
+          <div class="thumb"><img src="posts/mawiza-02/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
+          <div class="body" style="--accent:#9fb98f"><p class="q">قد أفلح من تزكى</p><p class="a">سورة الأعلى: ١٤-١٥</p></div>
         </a>
       </div>
       </div></div>

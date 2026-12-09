@@ -1,4 +1,83 @@
 {
-  "_note": "كل فيديو = عنصر هنا. slug, title, type, source_line, poster (اسم ملف في _src/videos/), video (اسم ملف mp4 في _src/videos/). شغّل node _src/build.js بعد الإضافة.",
-  "videos": []
+  "_note": "كل فيديو = عنصر هنا. slug (نفس slug المنشور اللي الفيديو نسخته), section (id القسم), poster (اسم ملف في _src/videos/), video (اسم mp4 في _src/videos/). النص والمصدر بياخدهم البيلد من content.json عن طريق الـ slug. شغّل node _src/build.js بعد الإضافة.",
+  "videos": [
+    {
+      "slug": "ayah-01",
+      "section": "ayat",
+      "title": "مع العسر يسر",
+      "source_line": "سورة الشرح: ٥-٦",
+      "ref": "القرآن الكريم، سورة الشرح، الآيتان 5 و6",
+      "source_url": "https://api.alquran.cloud/v1/ayah/94:5/quran-uthmani",
+      "duration_seconds": 16.84,
+      "poster": "ayah-01-poster.jpg",
+      "video": "ayah-01.mp4",
+      "audio": "recitation",
+      "audio_credit": "تلاوة: مشاري راشد العفاسي"
+    },
+    {
+      "slug": "hadith-01",
+      "section": "hadith",
+      "title": "من أحب لأخيه ما يحب لنفسه",
+      "source_line": "صحيح البخاري: ١٣",
+      "ref": "صحيح البخاري، كتاب الإيمان، حديث 13",
+      "source_url": "https://sunnah.com/bukhari:13",
+      "duration_seconds": 15.24,
+      "poster": "hadith-01-poster.jpg",
+      "video": "hadith-01.mp4",
+      "audio": "voice-over",
+      "audio_credit": null
+    },
+    {
+      "slug": "dua-01",
+      "section": "dua",
+      "title": "دعاء ذي النون",
+      "source_line": "سورة الأنبياء: ٨٧",
+      "ref": "القرآن الكريم، سورة الأنبياء، الآية 87 (دعاء يونس عليه السلام)",
+      "source_url": "https://api.alquran.cloud/v1/ayah/21:87/quran-uthmani",
+      "duration_seconds": 28.28,
+      "poster": "dua-01-poster.jpg",
+      "video": "dua-01.mp4",
+      "audio": "recitation",
+      "audio_credit": "تلاوة: عبد الرحمن السديس"
+    },
+    {
+      "slug": "dhikr-02",
+      "section": "adhkar",
+      "title": "باسمك اللهم أموت وأحيا",
+      "source_line": "صحيح البخاري: ٦٣٢٤",
+      "ref": "صحيح البخاري، كتاب الدعوات، حديث 6324",
+      "source_url": "https://sunnah.com/bukhari:6324",
+      "duration_seconds": 15.04,
+      "poster": "dhikr-02-poster.jpg",
+      "video": "dhikr-02.mp4",
+      "audio": "voice-over",
+      "audio_credit": null
+    },
+    {
+      "slug": "hikma-01",
+      "section": "hikma",
+      "title": "إضاعة الوقت",
+      "source_line": "ابن قيم الجوزية — الفوائد",
+      "ref": "ابن قيم الجوزية، الفوائد",
+      "source_url": "https://ar.wikiquote.org/wiki/ابن_قيم_الجوزية",
+      "duration_seconds": 21.52,
+      "poster": "hikma-01-poster.jpg",
+      "video": "hikma-01.mp4",
+      "audio": "voice-over",
+      "audio_credit": null
+    },
+    {
+      "slug": "mawiza-01",
+      "section": "mawiza",
+      "title": "كن في الدنيا كأنك غريب",
+      "source_line": "صحيح البخاري: ٦٤١٦",
+      "ref": "صحيح البخاري، كتاب الرقاق، حديث 6416",
+      "source_url": "https://sunnah.com/bukhari:6416",
+      "duration_seconds": 15.04,
+      "poster": "mawiza-01-poster.jpg",
+      "video": "mawiza-01.mp4",
+      "audio": "voice-over",
+      "audio_credit": null
+    }
+  ]
 }

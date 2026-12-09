@@ -137,6 +137,21 @@ footer .wa:hover{color:var(--gold)}
 .vcard .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55));color:#fff}
 .vcard .play svg{width:42px;height:42px;fill:currentColor;opacity:.92;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
 .vcard .t{padding:10px 11px 12px;font-size:.92rem;line-height:1.6;font-weight:700}
+/* كارت الفيديو المميز جوه القسم */
+.vfeat{display:grid;grid-template-columns:104px 1fr;background:linear-gradient(180deg,rgba(217,185,106,.08),rgba(255,255,255,.03));border:1px solid rgba(217,185,106,.38);border-radius:var(--radius);overflow:hidden;margin-bottom:14px;transition:border-color .16s,transform .16s}
+.vfeat:hover,.vfeat:focus-visible{transform:translateY(-2px);border-color:var(--gold);outline:none}
+.vfeat .vf-thumb{position:relative;aspect-ratio:9/16;background:#0f1512;overflow:hidden;display:block}
+.vfeat .vf-thumb img{width:100%;height:100%;object-fit:cover}
+.vfeat .vf-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff}
+.vfeat .vf-play svg{width:34px;height:34px;fill:currentColor;filter:drop-shadow(0 2px 8px rgba(0,0,0,.7))}
+.vfeat .vf-dur{position:absolute;inset-inline-start:6px;bottom:6px;background:rgba(0,0,0,.74);color:#fff;font-size:.7rem;padding:1px 7px;border-radius:999px}
+.vfeat .vf-body{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:14px 14px 14px 12px}
+.vfeat .vf-kicker{font-size:.76rem;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:7px}
+.vfeat .vf-kicker b{background:var(--gold);color:#12180f;border-radius:999px;padding:1px 9px;font-size:.7rem}
+.vfeat .vf-title{font-family:"Amiri",serif;font-size:1.16rem;line-height:1.5;font-weight:700}
+.vfeat .vf-src{font-size:.82rem;color:var(--muted)}
+.vfeat .vf-cta{margin-top:4px;font-size:.82rem;font-weight:700;color:var(--gold)}
+@media(min-width:560px){.vfeat{grid-template-columns:134px 1fr}}
 .vwrap{display:flex;justify-content:center}
 .vplayer{display:block;width:100%;height:auto;max-width:calc((100vh - 260px) * 9 / 16);max-height:calc(100vh - 260px);aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
 @media(max-width:560px){.vplayer{max-width:100%;max-height:none}}

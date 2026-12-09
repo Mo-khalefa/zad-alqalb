@@ -78,13 +78,29 @@ const byCat = categories.map((c) => ({ ...c, posts: posts.filter((p) => p.catego
 // الفيديوهات: ملف بيانات مستقل، وملفاتها في _src/videos/
 const videosFile = path.join(HERE, 'videos.json');
 const videosRaw = fs.existsSync(videosFile) ? JSON.parse(fs.readFileSync(videosFile, 'utf8')) : { videos: [] };
-const videos = (Array.isArray(videosRaw) ? videosRaw : (videosRaw.videos || [])).map((v, i) => ({
-  ...v,
-  order: Number(v.order || 0) || i,
-  url: base + 'videos/' + v.slug + '/',
-  posterFile: v.poster || '',
-  videoFile: v.video || '',
-}));
+const videos = (Array.isArray(videosRaw) ? videosRaw : (videosRaw.videos || [])).map((v, i) => {
+  const p = posts.find((x) => x.slug === v.slug) || null;
+  const cat = catOf(v.section || (p && p.category) || v.type);
+  return {
+    ...v,
+    order: Number(v.order || 0) || i,
+    post: p,
+    cat,
+    title: v.title || (p ? p.title : ''),
+    quote: p ? p.quote : (v.quote || v.title || ''),
+    commentary: p ? p.commentary : (v.commentary || ''),
+    sourceLine: v.source_line || (p ? p.attribution : ''),
+    reference: v.ref || (p ? p.reference : ''),
+    source_url: v.source_url || (p ? p.source_url : ''),
+    tags: p ? p.tags : (v.tags || ''),
+    caption: p ? p.caption : (v.title || ''),
+    url: base + 'videos/' + v.slug + '/',
+    posterFile: v.poster || '',
+    videoFile: v.video || '',
+  };
+});
+const videoOfCat = (id) => videos.find((v) => v.cat && v.cat.id === id) || null;
+const dur = (s) => { const t = Math.max(0, Math.round(Number(s) || 0)); return ar(Math.floor(t / 60)) + ':' + ar(String(t % 60).padStart(2, '0')); };
 
 // ---------- design ----------
 const CSS = `
@@ -201,6 +217,21 @@ footer .wa:hover{color:var(--gold)}
 .vcard .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55));color:#fff}
 .vcard .play svg{width:42px;height:42px;fill:currentColor;opacity:.92;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
 .vcard .t{padding:10px 11px 12px;font-size:.92rem;line-height:1.6;font-weight:700}
+/* كارت الفيديو المميز جوه القسم */
+.vfeat{display:grid;grid-template-columns:104px 1fr;background:linear-gradient(180deg,rgba(217,185,106,.08),rgba(255,255,255,.03));border:1px solid rgba(217,185,106,.38);border-radius:var(--radius);overflow:hidden;margin-bottom:14px;transition:border-color .16s,transform .16s}
+.vfeat:hover,.vfeat:focus-visible{transform:translateY(-2px);border-color:var(--gold);outline:none}
+.vfeat .vf-thumb{position:relative;aspect-ratio:9/16;background:#0f1512;overflow:hidden;display:block}
+.vfeat .vf-thumb img{width:100%;height:100%;object-fit:cover}
+.vfeat .vf-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff}
+.vfeat .vf-play svg{width:34px;height:34px;fill:currentColor;filter:drop-shadow(0 2px 8px rgba(0,0,0,.7))}
+.vfeat .vf-dur{position:absolute;inset-inline-start:6px;bottom:6px;background:rgba(0,0,0,.74);color:#fff;font-size:.7rem;padding:1px 7px;border-radius:999px}
+.vfeat .vf-body{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:14px 14px 14px 12px}
+.vfeat .vf-kicker{font-size:.76rem;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:7px}
+.vfeat .vf-kicker b{background:var(--gold);color:#12180f;border-radius:999px;padding:1px 9px;font-size:.7rem}
+.vfeat .vf-title{font-family:"Amiri",serif;font-size:1.16rem;line-height:1.5;font-weight:700}
+.vfeat .vf-src{font-size:.82rem;color:var(--muted)}
+.vfeat .vf-cta{margin-top:4px;font-size:.82rem;font-weight:700;color:var(--gold)}
+@media(min-width:560px){.vfeat{grid-template-columns:134px 1fr}}
 .vwrap{display:flex;justify-content:center}
 .vplayer{display:block;width:100%;height:auto;max-width:calc((100vh - 260px) * 9 / 16);max-height:calc(100vh - 260px);aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
 @media(max-width:560px){.vplayer{max-width:100%;max-height:none}}
@@ -308,12 +339,17 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
 });
 </script>`;
 
+// كارت الفيديو المميز اللي بيظهر أول كل قسم
+const featVideo = (v) => `      <a class="vfeat" href="videos/${esc(v.slug)}/">
+        <span class="vf-thumb"><img src="videos/${esc(v.slug)}/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vf-dur">${dur(v.duration_seconds)}</span></span>
+        <span class="vf-body"><span class="vf-kicker"><b>فيديو</b>${esc(v.cat.name)}</span><span class="vf-title">${esc(v.title)}</span><span class="vf-src">${esc(v.sourceLine)}</span><span class="vf-cta">شغّل الفيديو ›</span></span>
+      </a>`;
+
 // ---------- landing ----------
 function buildIndex() {
   const total = posts.length;
   const chips = byCat
     .map((c) => `<a class="chip" href="#${c.id}">${esc(c.short)}${c.posts.length ? `<b>${ar(c.posts.length)}</b>` : ''}</a>`)
-    .concat(`<a class="chip" href="#videos">فيديوهات${videos.length ? `<b>${ar(videos.length)}</b>` : ''}</a>`)
     .join('');
 
   const firstPopulated = (byCat.find((c) => c.posts.length) || byCat[0]).id;
@@ -327,12 +363,15 @@ function buildIndex() {
         </a>`
         )
         .join('\n');
+      const cv = videoOfCat(c.id);
+      const vfeat = cv ? featVideo(cv) + '\n' : '';
       const inner = c.posts.length
-        ? `<div class="grid">\n${cards}\n      </div>`
-        : `<p class="empty">القسم متجهز — <b>${esc(c.name)}</b> هتنزل هنا أول ما المحتوى يوصل.</p>`;
+        ? `${vfeat}<div class="grid">\n${cards}\n      </div>`
+        : `${vfeat}<p class="empty">القسم متجهز — <b>${esc(c.name)}</b> هتنزل هنا أول ما المحتوى يوصل.</p>`;
+      const countLabel = (c.posts.length ? ar(c.posts.length) + ' منشور' : 'قريبًا') + (cv ? ' · فيديو' : '');
       const open = c.id === firstPopulated;
       return `    <details class="cat" id="${c.id}" style="--accent:${c.accent}"${open ? ' open' : ''}>
-      <summary class="cat-h"><span class="dot"></span><span class="nm">${esc(c.name)}</span><span class="n">${c.posts.length ? ar(c.posts.length) + ' منشور' : 'قريبًا'}</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
+      <summary class="cat-h"><span class="dot"></span><span class="nm">${esc(c.name)}</span><span class="n">${countLabel}</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
       <p class="cat-p">${esc(c.desc)}</p>
       <div class="posts-inner">
       ${inner}
@@ -367,13 +406,6 @@ ${topbar('')}
   <nav class="chips">${chips}</nav>
   <main>
 ${sections}
-    <details class="cat" id="videos" style="--accent:#d8a0a0">
-      <summary class="cat-h"><span class="dot"></span><span class="nm">فيديوهات</span><span class="n">${videos.length ? ar(videos.length) + ' فيديو' : 'قريبًا'}</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
-      <p class="cat-p">فيديوهات قصيرة بنفس المحتوى، تشغّلها هنا أو تشاركها زي المنشورات.</p>
-      <div class="posts-inner">
-      ${videos.length ? `<div class="vgrid">\n${videos.map((v) => `        <a class="vcard" href="videos/${esc(v.slug)}/"><span class="p"><img src="videos/${esc(v.slug)}/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t">${esc(v.title)}</span></a>`).join('\n')}\n      </div>` : `<p class="empty">القسم متجهز — <b>الفيديوهات</b> هتنزل هنا أول ما توصل.</p>`}
-      </div>
-    </details>
   </main>
   ${shareBar(base, `${site.name} — ${site.tagline}`, 'شارك زاد القلب', 'كل منشور جوه صفحته، فتقدر تشارك الصفحة كلها أو أي منشور لوحده.')}
 </div>
@@ -451,15 +483,16 @@ function buildVideo(v) {
   const i = videos.indexOf(v);
   const newer = i > 0 ? videos[i - 1] : null;
   const older = i < videos.length - 1 ? videos[i + 1] : null;
+  const post = v.post;
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 ${head({
-    title: `${v.title} | ${site.name}`,
-    desc: v.source_line || site.desc,
+    title: `${v.title} — فيديو | ${site.name}`,
+    desc: v.sourceLine || site.desc,
     canonical: v.url,
-    ogTitle: v.title,
-    ogDesc: v.source_line || site.desc,
+    ogTitle: `${v.title} — فيديو`,
+    ogDesc: v.sourceLine || site.desc,
     ogImage: v.url + 'poster.jpg',
     ogW: 1080,
     ogH: 1920,
@@ -468,31 +501,40 @@ ${head({
 </head>
 <body>
 ${topbar('../../')}
-<div class="post-wrap" style="--accent:#d8a0a0">
-  <nav class="crumb"><a href="../../index.html">${esc(site.name)}</a><span>›</span><a href="../../index.html#videos">فيديوهات</a></nav>
+<div class="post-wrap" style="--accent:${v.cat.accent}">
+  <nav class="crumb"><a href="../../index.html">${esc(site.name)}</a><span>›</span><a href="../../index.html#${v.cat.id}">${esc(v.cat.name)}</a></nav>
 
   <div class="post-h">
-    <span class="badge">${esc(v.type || 'فيديو')}</span>
+    <span class="badge">${esc(v.cat.name)} · فيديو</span>
     <h1>${esc(v.title)}</h1>
   </div>
 
   <div class="vwrap">
-    <video class="vplayer" controls playsinline muted preload="none" poster="poster.jpg" width="1080" height="1920">
+    <video class="vplayer" controls playsinline preload="metadata" poster="poster.jpg" width="1080" height="1920">
       <source src="${esc(v.videoFile)}" type="video/mp4">
       متصفحك مش بيدعم تشغيل الفيديو.
     </video>
   </div>
+  <div class="dl"><a href="${esc(v.videoFile)}" download>نزّل الفيديو</a>${v.audio_credit ? ` · <span>${esc(v.audio_credit)}</span>` : ''}</div>
 
-${shareBar(v.url, v.title, 'شارك الفيديو', 'الزرار بيفتح نافذة البوست في فيسبوك، وإنت اللي بتختار تنشر ولا تلغي.')}
+${shareBar(v.url, v.quote || v.title, 'شارك الفيديو', 'الزرار بيفتح نافذة البوست في فيسبوك، وإنت اللي بتختار تنشر ولا تلغي.')}
+
+  <div class="textbox">
+    <blockquote class="quote">${esc(v.quote)}<span class="attr">${esc(v.sourceLine)}</span></blockquote>
+    ${v.commentary ? `<p class="comm">${esc(v.commentary)}</p>` : ''}
+    ${v.tags ? `<p class="tags">${esc(v.tags)}</p>` : ''}
+    <button class="btn ghost" type="button" data-copy="${esc(v.caption)}" data-label="انسخ نص الفيديو" style="margin-top:16px">انسخ نص الفيديو</button>
+  </div>
 
   <div class="srcbox">
-    <div><b>المصدر:</b> ${esc(v.source_line || '—')}</div>
+    <div><b>المصدر:</b> ${esc(v.reference || '—')}</div>
     ${v.source_url ? `<div style="margin-top:5px"><a href="${esc(v.source_url)}" target="_blank" rel="noopener">افتح المصدر اللي اتراجع منه</a></div>` : ''}
+    ${post ? `<div style="margin-top:10px"><a href="../../posts/${esc(post.slug)}/">المنشور المكتوب: ${esc(post.title)}</a></div>` : ''}
   </div>
 
   <nav class="pn">
-    <span>${newer ? `<a href="../${esc(newer.slug)}/">الأحدث: ${esc(newer.title)}</a>` : ''}</span>
-    <span>${older ? `<a href="../${esc(older.slug)}/">الأقدم: ${esc(older.title)}</a>` : ''}</span>
+    <span>${newer ? `<a href="../${esc(newer.slug)}/">فيديو تاني: ${esc(newer.title)}</a>` : ''}</span>
+    <span>${older ? `<a href="../${esc(older.slug)}/">فيديو تاني: ${esc(older.title)}</a>` : ''}</span>
   </nav>
 </div>
 ${footer()}

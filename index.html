@@ -56,19 +56,19 @@ h1,h2,h3,.amiri{font-family:"Amiri","Noto Naskh Arabic",Georgia,serif;font-weigh
 .chip b{color:var(--gold);font-weight:700;margin-inline-start:5px;font-size:.8rem}
 /* sections */
 section.cat{padding:26px 0 6px;scroll-margin-top:64px}
-.cat-h{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
-.cat-h h2{font-size:1.7rem}
-.tog{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:6px 0;color:inherit;font-family:inherit;font-size:1.7rem;font-weight:700;cursor:pointer;text-align:start;line-height:1.4}
-.tog:hover .nm{color:var(--gold)}
-.tog:focus-visible{outline:2px solid var(--gold-dim);outline-offset:4px;border-radius:8px}
-.tog .n{font-size:.82rem;color:var(--muted);font-family:"Cairo",sans-serif;font-weight:600;margin-inline-start:auto}
+summary.cat-h{list-style:none;display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer;font-family:"Amiri","Noto Naskh Arabic",Georgia,serif;font-size:1.7rem;font-weight:700;line-height:1.45;color:inherit}
+summary.cat-h::-webkit-details-marker{display:none}
+summary.cat-h::marker{content:""}
+summary.cat-h:hover .nm{color:var(--gold)}
+summary.cat-h:focus-visible{outline:2px solid var(--gold-dim);outline-offset:4px;border-radius:8px}
+summary.cat-h .n{font-size:.82rem;color:var(--muted);font-family:"Cairo",sans-serif;font-weight:600;margin-inline-start:auto}
 .chev{display:flex;align-items:center;color:var(--muted);transition:color .15s}
 .chev svg{width:20px;height:20px;transition:transform .2s ease}
-.tog:hover .chev{color:var(--gold)}
-.tog[aria-expanded="false"] .chev svg{transform:rotate(-90deg)}
-.posts{display:grid;grid-template-rows:1fr;transition:grid-template-rows .22s ease}
-.posts.closed{grid-template-rows:0fr}
-.posts>.inner{overflow:hidden;min-height:0}
+summary.cat-h:hover .chev{color:var(--gold)}
+details.cat:not([open]) .chev svg{transform:rotate(-90deg)}
+details.cat[open]>summary~*{animation:reveal .2s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.posts-inner{padding-bottom:4px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:0 0 12px var(--accent)}
 .cat-h .n{font-size:.82rem;color:var(--muted);font-family:"Cairo",sans-serif}
 .cat-p{color:var(--muted);font-size:.92rem;margin-bottom:16px}
@@ -163,10 +163,10 @@ footer .wa:hover{color:var(--gold)}
   </div>
   <nav class="chips"><a class="chip" href="#ayat">آيات<b>١١</b></a><a class="chip" href="#hadith">أحاديث<b>٧</b></a><a class="chip" href="#dua">أدعية<b>٤</b></a><a class="chip" href="#adhkar">أذكار<b>٤</b></a><a class="chip" href="#hikma">حكم<b>١٢</b></a><a class="chip" href="#mawiza">مواعظ<b>٢</b></a><a class="chip" href="#videos">فيديوهات</a></nav>
   <main>
-    <section class="cat" id="ayat" style="--accent:#d9b96a">
-      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="true" aria-controls="ayat-posts"><span class="dot"></span><span class="nm">آيات</span><span class="n">١١ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
+    <details class="cat" id="ayat" style="--accent:#d9b96a" open>
+      <summary class="cat-h"><span class="dot"></span><span class="nm">آيات</span><span class="n">١١ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
       <p class="cat-p">آية من كتاب الله مع تدبّر قصير</p>
-      <div class="posts" id="ayat-posts"><div class="inner">
+      <div class="posts-inner">
       <div class="grid">
         <a class="pcard" href="posts/ayah-01/">
           <div class="thumb"><img src="posts/ayah-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
@@ -213,12 +213,12 @@ footer .wa:hover{color:var(--gold)}
           <div class="body" style="--accent:#d9b96a"><p class="q">إلا ليعبدون</p><p class="a">سورة الذاريات: ٥٦</p></div>
         </a>
       </div>
-      </div></div>
-    </section>
-    <section class="cat" id="hadith" style="--accent:#8fcbb2">
-      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="false" aria-controls="hadith-posts"><span class="dot"></span><span class="nm">أحاديث صحيحة</span><span class="n">٧ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
+      </div>
+    </details>
+    <details class="cat" id="hadith" style="--accent:#8fcbb2">
+      <summary class="cat-h"><span class="dot"></span><span class="nm">أحاديث صحيحة</span><span class="n">٧ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
       <p class="cat-p">حديث ثابت من الصحيحين وغيرهما</p>
-      <div class="posts closed" id="hadith-posts"><div class="inner">
+      <div class="posts-inner">
       <div class="grid">
         <a class="pcard" href="posts/hadith-01/">
           <div class="thumb"><img src="posts/hadith-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
@@ -249,12 +249,12 @@ footer .wa:hover{color:var(--gold)}
           <div class="body" style="--accent:#8fcbb2"><p class="q">اتقوا النار ولو بشق تمرة</p><p class="a">صحيح البخاري: ١٤١٧</p></div>
         </a>
       </div>
-      </div></div>
-    </section>
-    <section class="cat" id="dua" style="--accent:#b9a6e0">
-      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="false" aria-controls="dua-posts"><span class="dot"></span><span class="nm">أدعية</span><span class="n">٤ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
+      </div>
+    </details>
+    <details class="cat" id="dua" style="--accent:#b9a6e0">
+      <summary class="cat-h"><span class="dot"></span><span class="nm">أدعية</span><span class="n">٤ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
       <p class="cat-p">دعاء مأثور عن النبي ﷺ</p>
-      <div class="posts closed" id="dua-posts"><div class="inner">
+      <div class="posts-inner">
       <div class="grid">
         <a class="pcard" href="posts/dua-01/">
           <div class="thumb"><img src="posts/dua-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
@@ -273,12 +273,12 @@ footer .wa:hover{color:var(--gold)}
           <div class="body" style="--accent:#b9a6e0"><p class="q">أعوذ بك من الهم والحزن</p><p class="a">صحيح البخاري: ٦٣٦٩</p></div>
         </a>
       </div>
-      </div></div>
-    </section>
-    <section class="cat" id="adhkar" style="--accent:#8fb4e0">
-      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="false" aria-controls="adhkar-posts"><span class="dot"></span><span class="nm">أذكار</span><span class="n">٤ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
+      </div>
+    </details>
+    <details class="cat" id="adhkar" style="--accent:#8fb4e0">
+      <summary class="cat-h"><span class="dot"></span><span class="nm">أذكار</span><span class="n">٤ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
       <p class="cat-p">أذكار الصباح والمساء وأذكار اليوم</p>
-      <div class="posts closed" id="adhkar-posts"><div class="inner">
+      <div class="posts-inner">
       <div class="grid">
         <a class="pcard" href="posts/dhikr-01/">
           <div class="thumb"><img src="posts/dhikr-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
@@ -297,12 +297,12 @@ footer .wa:hover{color:var(--gold)}
           <div class="body" style="--accent:#8fb4e0"><p class="q">سبحان الله وبحمده</p><p class="a">صحيح مسلم: ٢٦٩١</p></div>
         </a>
       </div>
-      </div></div>
-    </section>
-    <section class="cat" id="hikma" style="--accent:#e0a97f">
-      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="false" aria-controls="hikma-posts"><span class="dot"></span><span class="nm">حكم وأقوال</span><span class="n">١٢ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
+      </div>
+    </details>
+    <details class="cat" id="hikma" style="--accent:#e0a97f">
+      <summary class="cat-h"><span class="dot"></span><span class="nm">حكم وأقوال</span><span class="n">١٢ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
       <p class="cat-p">حكمة أو قول مأثور مع بيان قائله</p>
-      <div class="posts closed" id="hikma-posts"><div class="inner">
+      <div class="posts-inner">
       <div class="grid">
         <a class="pcard" href="posts/hikma-01/">
           <div class="thumb"><img src="posts/hikma-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
@@ -353,12 +353,12 @@ footer .wa:hover{color:var(--gold)}
           <div class="body" style="--accent:#e0a97f"><p class="q">من لم ينتفع بعينه</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
         </a>
       </div>
-      </div></div>
-    </section>
-    <section class="cat" id="mawiza" style="--accent:#9fb98f">
-      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="false" aria-controls="mawiza-posts"><span class="dot"></span><span class="nm">مواعظ</span><span class="n">٢ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
+      </div>
+    </details>
+    <details class="cat" id="mawiza" style="--accent:#9fb98f">
+      <summary class="cat-h"><span class="dot"></span><span class="nm">مواعظ</span><span class="n">٢ منشور</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
       <p class="cat-p">موعظة قصيرة تلمس القلب</p>
-      <div class="posts closed" id="mawiza-posts"><div class="inner">
+      <div class="posts-inner">
       <div class="grid">
         <a class="pcard" href="posts/mawiza-01/">
           <div class="thumb"><img src="posts/mawiza-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
@@ -369,15 +369,15 @@ footer .wa:hover{color:var(--gold)}
           <div class="body" style="--accent:#9fb98f"><p class="q">قد أفلح من تزكى</p><p class="a">سورة الأعلى: ١٤-١٥</p></div>
         </a>
       </div>
-      </div></div>
-    </section>
-    <section class="cat" id="videos" style="--accent:#d8a0a0">
-      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="false" aria-controls="videos-posts"><span class="dot"></span><span class="nm">فيديوهات</span><span class="n">قريبًا</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
+      </div>
+    </details>
+    <details class="cat" id="videos" style="--accent:#d8a0a0">
+      <summary class="cat-h"><span class="dot"></span><span class="nm">فيديوهات</span><span class="n">قريبًا</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
       <p class="cat-p">فيديوهات قصيرة بنفس المحتوى، تشغّلها هنا أو تشاركها زي المنشورات.</p>
-      <div class="posts closed" id="videos-posts"><div class="inner">
+      <div class="posts-inner">
       <p class="empty">القسم متجهز — <b>الفيديوهات</b> هتنزل هنا أول ما توصل.</p>
-      </div></div>
-    </section>
+      </div>
+    </details>
   </main>
     <div class="share">
     <h2>شارك زاد القلب</h2>
@@ -396,5 +396,35 @@ footer .wa:hover{color:var(--gold)}
   <div><a class="c" href="https://mo-khalefa.github.io/"><span dir="ltr">© 2026 Mo Khalefa Ai</span></a> — كل الحقوق محفوظة.</div>
   <a class="wa" href="https://wa.me/201094645454" target="_blank" rel="noopener">يهمني رأيك</a>
 </footer>
+<script>
+function openSection(id){
+  var d=document.getElementById(id);
+  if(d&&d.tagName==='DETAILS'&&!d.open){d.open=true;}
+}
+document.querySelectorAll('.chip').forEach(function(a){
+  a.addEventListener('click',function(){openSection(this.getAttribute('href').slice(1));});
+});
+if(location.hash){openSection(location.hash.slice(1));}
+window.addEventListener('hashchange',function(){openSection(location.hash.slice(1));});
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  var t=b.querySelector('span')||b;
+  var label=b.getAttribute('data-label')||t.textContent;
+  var done=function(){t.textContent='اتنسخ ✓';setTimeout(function(){t.textContent=label;},2000);};
+  var fallback=function(){
+    var ta=document.createElement('textarea');
+    ta.value=b.getAttribute('data-copy');
+    ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,ta.value.length);
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}
+    document.body.removeChild(ta);
+    if(ok){done();}else{t.textContent='انسخه من شريط العنوان';}
+  };
+  b.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(b.getAttribute('data-copy')).then(done,fallback);}
+    else{fallback();}
+  });
+});
+</script>
 </body>
 </html>

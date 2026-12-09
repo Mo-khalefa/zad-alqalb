@@ -120,19 +120,19 @@ h1,h2,h3,.amiri{font-family:"Amiri","Noto Naskh Arabic",Georgia,serif;font-weigh
 .chip b{color:var(--gold);font-weight:700;margin-inline-start:5px;font-size:.8rem}
 /* sections */
 section.cat{padding:26px 0 6px;scroll-margin-top:64px}
-.cat-h{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
-.cat-h h2{font-size:1.7rem}
-.tog{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:6px 0;color:inherit;font-family:inherit;font-size:1.7rem;font-weight:700;cursor:pointer;text-align:start;line-height:1.4}
-.tog:hover .nm{color:var(--gold)}
-.tog:focus-visible{outline:2px solid var(--gold-dim);outline-offset:4px;border-radius:8px}
-.tog .n{font-size:.82rem;color:var(--muted);font-family:"Cairo",sans-serif;font-weight:600;margin-inline-start:auto}
+summary.cat-h{list-style:none;display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer;font-family:"Amiri","Noto Naskh Arabic",Georgia,serif;font-size:1.7rem;font-weight:700;line-height:1.45;color:inherit}
+summary.cat-h::-webkit-details-marker{display:none}
+summary.cat-h::marker{content:""}
+summary.cat-h:hover .nm{color:var(--gold)}
+summary.cat-h:focus-visible{outline:2px solid var(--gold-dim);outline-offset:4px;border-radius:8px}
+summary.cat-h .n{font-size:.82rem;color:var(--muted);font-family:"Cairo",sans-serif;font-weight:600;margin-inline-start:auto}
 .chev{display:flex;align-items:center;color:var(--muted);transition:color .15s}
 .chev svg{width:20px;height:20px;transition:transform .2s ease}
-.tog:hover .chev{color:var(--gold)}
-.tog[aria-expanded="false"] .chev svg{transform:rotate(-90deg)}
-.posts{display:grid;grid-template-rows:1fr;transition:grid-template-rows .22s ease}
-.posts.closed{grid-template-rows:0fr}
-.posts>.inner{overflow:hidden;min-height:0}
+summary.cat-h:hover .chev{color:var(--gold)}
+details.cat:not([open]) .chev svg{transform:rotate(-90deg)}
+details.cat[open]>summary~*{animation:reveal .2s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.posts-inner{padding-bottom:4px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:0 0 12px var(--accent)}
 .cat-h .n{font-size:.82rem;color:var(--muted);font-family:"Cairo",sans-serif}
 .cat-p{color:var(--muted);font-size:.92rem;margin-bottom:16px}
@@ -278,22 +278,15 @@ const footer = () => `<footer>
 </footer>`;
 
 const copyScript = `<script>
-document.querySelectorAll('.tog').forEach(function(b){
-  b.addEventListener('click',function(){
-    var box=document.getElementById(b.getAttribute('aria-controls'));
-    var isOpen=b.getAttribute('aria-expanded')==='true';
-    b.setAttribute('aria-expanded',String(!isOpen));
-    box.classList.toggle('closed',isOpen);
-  });
-});
 function openSection(id){
-  var b=document.querySelector('.tog[aria-controls="'+id+'-posts"]');
-  if(b&&b.getAttribute('aria-expanded')!=='true'){b.click();}
+  var d=document.getElementById(id);
+  if(d&&d.tagName==='DETAILS'&&!d.open){d.open=true;}
 }
 document.querySelectorAll('.chip').forEach(function(a){
-  a.addEventListener('click',function(){openSection(a.getAttribute('href').slice(1));});
+  a.addEventListener('click',function(){openSection(this.getAttribute('href').slice(1));});
 });
 if(location.hash){openSection(location.hash.slice(1));}
+window.addEventListener('hashchange',function(){openSection(location.hash.slice(1));});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   var t=b.querySelector('span')||b;
   var label=b.getAttribute('data-label')||t.textContent;
@@ -338,13 +331,13 @@ function buildIndex() {
         ? `<div class="grid">\n${cards}\n      </div>`
         : `<p class="empty">القسم متجهز — <b>${esc(c.name)}</b> هتنزل هنا أول ما المحتوى يوصل.</p>`;
       const open = c.id === firstPopulated;
-      return `    <section class="cat" id="${c.id}" style="--accent:${c.accent}">
-      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="${open}" aria-controls="${c.id}-posts"><span class="dot"></span><span class="nm">${esc(c.name)}</span><span class="n">${c.posts.length ? ar(c.posts.length) + ' منشور' : 'قريبًا'}</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
+      return `    <details class="cat" id="${c.id}" style="--accent:${c.accent}"${open ? ' open' : ''}>
+      <summary class="cat-h"><span class="dot"></span><span class="nm">${esc(c.name)}</span><span class="n">${c.posts.length ? ar(c.posts.length) + ' منشور' : 'قريبًا'}</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
       <p class="cat-p">${esc(c.desc)}</p>
-      <div class="posts${open ? '' : ' closed'}" id="${c.id}-posts"><div class="inner">
+      <div class="posts-inner">
       ${inner}
-      </div></div>
-    </section>`;
+      </div>
+    </details>`;
     })
     .join('\n');
 
@@ -374,17 +367,18 @@ ${topbar('')}
   <nav class="chips">${chips}</nav>
   <main>
 ${sections}
-    <section class="cat" id="videos" style="--accent:#d8a0a0">
-      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="false" aria-controls="videos-posts"><span class="dot"></span><span class="nm">فيديوهات</span><span class="n">${videos.length ? ar(videos.length) + ' فيديو' : 'قريبًا'}</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
+    <details class="cat" id="videos" style="--accent:#d8a0a0">
+      <summary class="cat-h"><span class="dot"></span><span class="nm">فيديوهات</span><span class="n">${videos.length ? ar(videos.length) + ' فيديو' : 'قريبًا'}</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
       <p class="cat-p">فيديوهات قصيرة بنفس المحتوى، تشغّلها هنا أو تشاركها زي المنشورات.</p>
-      <div class="posts closed" id="videos-posts"><div class="inner">
+      <div class="posts-inner">
       ${videos.length ? `<div class="vgrid">\n${videos.map((v) => `        <a class="vcard" href="videos/${esc(v.slug)}/"><span class="p"><img src="videos/${esc(v.slug)}/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t">${esc(v.title)}</span></a>`).join('\n')}\n      </div>` : `<p class="empty">القسم متجهز — <b>الفيديوهات</b> هتنزل هنا أول ما توصل.</p>`}
-      </div></div>
-    </section>
+      </div>
+    </details>
   </main>
   ${shareBar(base, `${site.name} — ${site.tagline}`, 'شارك زاد القلب', 'كل منشور جوه صفحته، فتقدر تشارك الصفحة كلها أو أي منشور لوحده.')}
 </div>
 ${footer()}
+${copyScript}
 </body>
 </html>
 `;

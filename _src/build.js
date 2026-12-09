@@ -395,7 +395,7 @@ function buildIndex() {
   const videosSection = videos.length
     ? `    <details class="cat" id="videos" style="--accent:#d8a0a0">
       <summary class="cat-h"><span class="dot"></span><span class="nm">فيديوهات</span><span class="n">${ar(videos.length)} فيديو</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
-      <p class="cat-p">الستة فيديوهات كلهم في مكان واحد — تشغّل أي واحد منهم هنا أو تشاركه.</p>
+      <p class="cat-p">كل الفيديوهات في مكان واحد — تشغّل أي واحد منهم هنا أو تشاركه.</p>
       <div class="posts-inner">
         <div class="vgrid">
 ${videos.map((v) => `          <a class="vcard" href="videos/${esc(v.slug)}/"><span class="p"><img src="videos/${esc(v.slug)}/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vdur">${dur(v.duration_seconds)}</span></span><span class="t">${esc(v.title)}</span><span class="vt-src">${esc(v.cat.name)} · ${esc(v.sourceLine)}</span></a>`).join('\n')}

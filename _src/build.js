@@ -75,6 +75,17 @@ for (const p of posts) {
 
 const byCat = categories.map((c) => ({ ...c, posts: posts.filter((p) => p.category === c.id) }));
 
+// الفيديوهات: ملف بيانات مستقل، وملفاتها في _src/videos/
+const videosFile = path.join(HERE, 'videos.json');
+const videosRaw = fs.existsSync(videosFile) ? JSON.parse(fs.readFileSync(videosFile, 'utf8')) : { videos: [] };
+const videos = (Array.isArray(videosRaw) ? videosRaw : (videosRaw.videos || [])).map((v, i) => ({
+  ...v,
+  order: Number(v.order || 0) || i,
+  url: base + 'videos/' + v.slug + '/',
+  posterFile: v.poster || '',
+  videoFile: v.video || '',
+}));
+
 // ---------- design ----------
 const CSS = `
 :root{--bg:#0a0f0c;--bg2:#0d1411;--ink:#f4efe4;--muted:#9caa9f;--gold:#d9b96a;--gold-dim:#a98d47;--line:rgba(255,255,255,.09);--surface:rgba(255,255,255,.035);--radius:18px}
@@ -179,6 +190,20 @@ footer a.c{color:var(--ink);border-bottom:1px dotted rgba(244,239,228,.35)}
 footer a.c:hover{color:var(--gold)}
 footer .wa{display:inline-block;margin-top:10px;color:var(--muted);border-bottom:1px dotted rgba(156,170,159,.45)}
 footer .wa:hover{color:var(--gold)}
+/* videos */
+.vgrid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:560px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.vgrid{grid-template-columns:repeat(4,1fr)}}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .16s,border-color .16s,background .16s}
+.vcard:hover,.vcard:focus-visible{transform:translateY(-3px);border-color:rgba(217,185,106,.45);background:rgba(255,255,255,.06);outline:none}
+.vcard .p{aspect-ratio:9/16;background:#0f1512;position:relative;overflow:hidden}
+.vcard .p img{width:100%;height:100%;object-fit:cover}
+.vcard .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55));color:#fff}
+.vcard .play svg{width:42px;height:42px;fill:currentColor;opacity:.92;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+.vcard .t{padding:10px 11px 12px;font-size:.92rem;line-height:1.6;font-weight:700}
+.vwrap{display:flex;justify-content:center}
+.vplayer{display:block;width:100%;height:auto;max-width:calc((100vh - 260px) * 9 / 16);max-height:calc(100vh - 260px);aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+@media(max-width:560px){.vplayer{max-width:100%;max-height:none}}
 
 .sharebar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .sb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 3px;border-radius:14px;color:#fff;font-size:.7rem;font-weight:700;font-family:inherit;border:0;cursor:pointer;text-align:center;line-height:1.35;text-decoration:none}
@@ -295,6 +320,7 @@ function buildIndex() {
   const total = posts.length;
   const chips = byCat
     .map((c) => `<a class="chip" href="#${c.id}">${esc(c.short)}${c.posts.length ? `<b>${ar(c.posts.length)}</b>` : ''}</a>`)
+    .concat(`<a class="chip" href="#videos">فيديوهات${videos.length ? `<b>${ar(videos.length)}</b>` : ''}</a>`)
     .join('');
 
   const firstPopulated = (byCat.find((c) => c.posts.length) || byCat[0]).id;
@@ -348,6 +374,13 @@ ${topbar('')}
   <nav class="chips">${chips}</nav>
   <main>
 ${sections}
+    <section class="cat" id="videos" style="--accent:#d8a0a0">
+      <div class="cat-h"><h2><button class="tog" type="button" aria-expanded="false" aria-controls="videos-posts"><span class="dot"></span><span class="nm">فيديوهات</span><span class="n">${videos.length ? ar(videos.length) + ' فيديو' : 'قريبًا'}</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button></h2></div>
+      <p class="cat-p">فيديوهات قصيرة بنفس المحتوى، تشغّلها هنا أو تشاركها زي المنشورات.</p>
+      <div class="posts closed" id="videos-posts"><div class="inner">
+      ${videos.length ? `<div class="vgrid">\n${videos.map((v) => `        <a class="vcard" href="videos/${esc(v.slug)}/"><span class="p"><img src="videos/${esc(v.slug)}/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t">${esc(v.title)}</span></a>`).join('\n')}\n      </div>` : `<p class="empty">القسم متجهز — <b>الفيديوهات</b> هتنزل هنا أول ما توصل.</p>`}
+      </div></div>
+    </section>
   </main>
   ${shareBar(base, `${site.name} — ${site.tagline}`, 'شارك زاد القلب', 'كل منشور جوه صفحته، فتقدر تشارك الصفحة كلها أو أي منشور لوحده.')}
 </div>
@@ -419,6 +452,62 @@ ${copyScript}
 `;
 }
 
+// ---------- video page ----------
+function buildVideo(v) {
+  const i = videos.indexOf(v);
+  const newer = i > 0 ? videos[i - 1] : null;
+  const older = i < videos.length - 1 ? videos[i + 1] : null;
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+${head({
+    title: `${v.title} | ${site.name}`,
+    desc: v.source_line || site.desc,
+    canonical: v.url,
+    ogTitle: v.title,
+    ogDesc: v.source_line || site.desc,
+    ogImage: v.url + 'poster.jpg',
+    ogW: 1080,
+    ogH: 1920,
+    root: '../../',
+  })}
+</head>
+<body>
+${topbar('../../')}
+<div class="post-wrap" style="--accent:#d8a0a0">
+  <nav class="crumb"><a href="../../index.html">${esc(site.name)}</a><span>›</span><a href="../../index.html#videos">فيديوهات</a></nav>
+
+  <div class="post-h">
+    <span class="badge">${esc(v.type || 'فيديو')}</span>
+    <h1>${esc(v.title)}</h1>
+  </div>
+
+  <div class="vwrap">
+    <video class="vplayer" controls playsinline muted preload="none" poster="poster.jpg" width="1080" height="1920">
+      <source src="${esc(v.videoFile)}" type="video/mp4">
+      متصفحك مش بيدعم تشغيل الفيديو.
+    </video>
+  </div>
+
+${shareBar(v.url, v.title, 'شارك الفيديو', 'الزرار بيفتح نافذة البوست في فيسبوك، وإنت اللي بتختار تنشر ولا تلغي.')}
+
+  <div class="srcbox">
+    <div><b>المصدر:</b> ${esc(v.source_line || '—')}</div>
+    ${v.source_url ? `<div style="margin-top:5px"><a href="${esc(v.source_url)}" target="_blank" rel="noopener">افتح المصدر اللي اتراجع منه</a></div>` : ''}
+  </div>
+
+  <nav class="pn">
+    <span>${newer ? `<a href="../${esc(newer.slug)}/">الأحدث: ${esc(newer.title)}</a>` : ''}</span>
+    <span>${older ? `<a href="../${esc(older.slug)}/">الأقدم: ${esc(older.title)}</a>` : ''}</span>
+  </nav>
+</div>
+${footer()}
+${copyScript}
+</body>
+</html>
+`;
+}
+
 // ---------- write ----------
 fs.writeFileSync(path.join(SITE, 'index.html'), buildIndex(), 'utf8');
 for (const p of posts) {
@@ -431,4 +520,17 @@ for (const p of posts) {
   fs.copyFileSync(card, path.join(dir, 'card.png'));
   fs.writeFileSync(path.join(dir, 'index.html'), buildPost(p), 'utf8');
 }
-console.log('built zad-alqalb: index.html + ' + posts.length + ' post pages');
+const vdir = path.join(HERE, 'videos');
+for (const v of videos) {
+  const out = path.join(SITE, 'videos', v.slug);
+  fs.mkdirSync(out, { recursive: true });
+  const posterSrc = path.join(vdir, v.posterFile);
+  const videoSrc = path.join(vdir, v.videoFile);
+  if (!fs.existsSync(posterSrc)) throw new Error('البوستر مش موجود: ' + posterSrc);
+  if (!fs.existsSync(videoSrc)) throw new Error('الفيديو مش موجود: ' + videoSrc);
+  fs.copyFileSync(posterSrc, path.join(out, 'poster.jpg'));
+  execFileSync('magick', [posterSrc, '-resize', '540x960', '-quality', '82', path.join(out, 'poster.webp')]);
+  fs.copyFileSync(videoSrc, path.join(out, path.basename(v.videoFile)));
+  fs.writeFileSync(path.join(out, 'index.html'), buildVideo(v), 'utf8');
+}
+console.log('built zad-alqalb: index.html + ' + posts.length + ' post pages + ' + videos.length + ' video pages');

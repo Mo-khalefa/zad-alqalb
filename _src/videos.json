@@ -1,0 +1,4 @@
+{
+  "_note": "كل فيديو = عنصر هنا. slug, title, type, source_line, poster (اسم ملف في _src/videos/), video (اسم ملف mp4 في _src/videos/). شغّل node _src/build.js بعد الإضافة.",
+  "videos": []
+}

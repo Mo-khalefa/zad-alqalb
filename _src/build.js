@@ -23,18 +23,53 @@ const ar = (n) => String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
 const abs = (p) => (/^https?:/i.test(p) ? p : base + String(p).replace(/^\//, ''));
 
 // ---------- data ----------
-const posts = fs
-  .readdirSync(path.join(HERE, 'posts'))
-  .filter((f) => f.endsWith('.json'))
-  .map((f) => JSON.parse(fs.readFileSync(path.join(HERE, 'posts', f), 'utf8')))
-  .sort((a, b) => (b.day - a.day) || ((a.order || 0) - (b.order || 0)) || a.slug.localeCompare(b.slug));
+// المحتوى: content.json (ملف واحد) هو المصدر الأساسي، ولو مش موجود نقرأ ملف لكل منشور.
+const contentFile = path.join(HERE, 'content.json');
+const catOf = (v) => {
+  const t = String(v || '').trim();
+  return categories.find((c) => c.id === t || c.name === t || c.short === t) ||
+         categories.find((c) => t && (c.name.includes(t) || t.includes(c.name))) ||
+         categories[0];
+};
+
+let posts;
+if (fs.existsSync(contentFile)) {
+  const raw = JSON.parse(fs.readFileSync(contentFile, 'utf8'));
+  const list = Array.isArray(raw) ? raw : (raw.posts || raw.items || []);
+  posts = list.map((r, i) => {
+    const cat = catOf(r.type || r.category || r.label);
+    const src = r.url || r.source_url || '';
+    return {
+      slug: r.slug,
+      category: cat.id,
+      day: Number(r.day || 0) || (100000 - i),
+      order: Number(r.order || 0) || i,
+      title: r.title || '',
+      quote: r.body || r.quote || r.title || '',
+      attribution: r.ref || r.label || r.source_line || '',
+      commentary: r.commentary || '',
+      tags: r.tags || '',
+      caption: r.post_text || r.caption || r.body || '',
+      reference: r.source_line || r.reference || r.ref || '',
+      source_url: /^https?:/i.test(src) && !/mo-khalefa\.github\.io/.test(src) ? src : '',
+      source_url2: '',
+      image: r.image || '',
+      note: r.note || '',
+    };
+  });
+} else {
+  posts = fs
+    .readdirSync(path.join(HERE, 'posts'))
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => JSON.parse(fs.readFileSync(path.join(HERE, 'posts', f), 'utf8')));
+}
+posts.sort((a, b) => (b.day - a.day) || ((a.order || 0) - (b.order || 0)) || a.slug.localeCompare(b.slug));
 
 for (const p of posts) {
-  const c = categories.find((x) => x.id === p.category);
-  if (!c) throw new Error('قسم غير معروف في ' + p.slug + ': ' + p.category);
+  const c = categories.find((x) => x.id === p.category) || catOf(p.category);
   p.cat = c;
   p.url = base + 'posts/' + p.slug + '/';
-  p.ogTitle = p.quote + (p.attribution ? ' — ' + p.attribution : '');
+  p.ogTitle = p.title || (p.quote + (p.attribution ? ' — ' + p.attribution : ''));
 }
 
 const byCat = categories.map((c) => ({ ...c, posts: posts.filter((p) => p.category === c.id) }));
@@ -59,8 +94,8 @@ h1,h2,h3,.amiri{font-family:"Amiri","Noto Naskh Arabic",Georgia,serif;font-weigh
 .top nav a:hover{color:var(--gold)}
 /* hero */
 .hero{text-align:center;padding:54px 0 30px}
-.hero .kicker{display:inline-block;font-size:.78rem;letter-spacing:.14em;color:var(--gold);border:1px solid rgba(217,185,106,.35);border-radius:999px;padding:4px 14px;margin-bottom:18px}
-.hero h1{font-size:clamp(2.6rem,9vw,4.2rem);line-height:1.25;letter-spacing:.5px}
+.hero .kicker{display:inline-block;font-size:.82rem;letter-spacing:0;color:var(--gold);border:1px solid rgba(217,185,106,.35);border-radius:999px;padding:4px 14px;margin-bottom:18px}
+.hero h1{font-size:clamp(2.6rem,9vw,4.2rem);line-height:1.25}
 .hero .tag{color:var(--gold);font-size:1.12rem;font-weight:600;margin-top:6px}
 .hero p.lead{max-width:520px;margin:14px auto 0;color:var(--muted);font-size:1rem}
 .rule{width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);margin:24px auto 0}
@@ -87,7 +122,8 @@ section.cat{padding:26px 0 6px;scroll-margin-top:64px}
 .pcard .body{padding:12px 13px 14px}
 .pcard .q{font-family:"Amiri",serif;font-size:1.06rem;line-height:1.75;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pcard .a{color:var(--accent);font-size:.8rem;margin-top:7px;font-weight:600}
-.empty{border:1px dashed var(--line);border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted);font-size:.9rem}
+.empty{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;color:var(--muted);font-size:.9rem}
+.empty b{color:var(--accent);font-weight:700}
 /* post page */
 .post-wrap{max-width:720px;margin:0 auto;padding:22px 18px 10px;position:relative;z-index:1}
 .crumb{font-size:.85rem;color:var(--muted);margin-bottom:14px}
@@ -238,13 +274,13 @@ function buildIndex() {
         .map(
           (p) => `        <a class="pcard" href="posts/${esc(p.slug)}/">
           <div class="thumb"><img src="posts/${esc(p.slug)}/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:${c.accent}"><p class="q">${esc(p.quote)}</p><p class="a">${esc(p.attribution)}</p></div>
+          <div class="body" style="--accent:${c.accent}"><p class="q">${esc(p.title || p.quote)}</p><p class="a">${esc(p.attribution)}</p></div>
         </a>`
         )
         .join('\n');
       const inner = c.posts.length
         ? `<div class="grid">\n${cards}\n      </div>`
-        : `<p class="empty">القسم ده لسه فاضي — أول منشورات ${esc(c.name)} هينزل قريب إن شاء الله.</p>`;
+        : `<p class="empty">القسم متجهز — <b>${esc(c.name)}</b> هتنزل هنا أول ما المحتوى يوصل.</p>`;
       return `    <section class="cat" id="${c.id}" style="--accent:${c.accent}">
       <div class="cat-h"><h2><span class="dot"></span>${esc(c.name)}</h2><span class="n">${c.posts.length ? ar(c.posts.length) + ' منشور' : 'قريبًا'}</span></div>
       <p class="cat-p">${esc(c.desc)}</p>
@@ -270,7 +306,7 @@ ${head({
 ${topbar('')}
 <div class="wrap">
   <div class="hero">
-    <span class="kicker">محتوى يومي بمصدره</span>
+    <span class="kicker">محتوى جديد كل يوم</span>
     <h1>${esc(site.name)}</h1>
     <div class="tag">${esc(site.tagline)}</div>
     <p class="lead">آية تقرأها، حديث تتعلمه، وحكمة تسكن القلب. كل منشور في صفحته، وكل كلمة معاها مصدرها.</p>
@@ -318,7 +354,7 @@ ${topbar('../../')}
 
   <div class="post-h">
     <span class="badge">${esc(p.cat.name)}</span>
-    <h1>${esc(p.attribution)}</h1>
+    <h1>${esc(p.title || p.attribution)}</h1>
   </div>
 
   <img class="cardimg" src="card.webp" alt="${esc(p.ogTitle)}" width="1080" height="1350">
@@ -355,7 +391,7 @@ fs.writeFileSync(path.join(SITE, 'index.html'), buildIndex(), 'utf8');
 for (const p of posts) {
   const dir = path.join(SITE, 'posts', p.slug);
   fs.mkdirSync(dir, { recursive: true });
-  const card = path.join(HERE, 'cards', p.slug + '.png');
+  const card = path.join(HERE, 'cards', p.image || p.slug + '.png');
   if (!fs.existsSync(card)) throw new Error('الكارت مش موجود: ' + card);
   execFileSync('magick', [card, '-quality', '86', path.join(dir, 'card.webp')]);
   execFileSync('magick', [card, '-resize', '440x550', '-quality', '82', path.join(dir, 'thumb.webp')]);

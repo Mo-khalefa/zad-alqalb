@@ -374,12 +374,13 @@ function buildIndex() {
         </a>`
         )
         .join('\n');
-      const cv = videoOfCat(c.id);
+      const cvs = videos.filter((v) => v.cat && v.cat.id === c.id);
+      const cv = cvs[0] || null;
       const vfeat = cv ? featVideo(cv) + '\n' : '';
       const inner = c.posts.length
         ? `${vfeat}<div class="grid">\n${cards}\n      </div>`
         : `${vfeat}<p class="empty">القسم متجهز — <b>${esc(c.name)}</b> هتنزل هنا أول ما المحتوى يوصل.</p>`;
-      const countLabel = (c.posts.length ? ar(c.posts.length) + ' منشور' : 'قريبًا') + (cv ? ' · فيديو' : '');
+      const countLabel = (c.posts.length ? ar(c.posts.length) + ' منشور' : 'قريبًا') + (cvs.length ? ' · ' + ar(cvs.length) + ' فيديو' : '');
       const open = false;
       return `    <details class="cat" id="${c.id}" style="--accent:${c.accent}"${open ? ' open' : ''}>
       <summary class="cat-h"><span class="dot"></span><span class="nm">${esc(c.name)}</span><span class="n">${countLabel}</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>

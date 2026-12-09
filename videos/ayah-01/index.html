@@ -48,6 +48,8 @@ h1,h2,h3,.amiri{font-family:"Amiri","Noto Naskh Arabic",Georgia,serif;font-weigh
 .hero h1{font-size:clamp(2.6rem,9vw,4.2rem);line-height:1.25}
 .hero .tag{color:var(--gold);font-size:1.12rem;font-weight:600;margin-top:6px}
 .hero p.lead{max-width:520px;margin:14px auto 0;color:var(--muted);font-size:1rem}
+.ready{display:inline-block;max-width:100%;margin-top:16px;padding:9px 20px;border-radius:14px;border:1px solid rgba(217,185,106,.5);background:rgba(217,185,106,.13);color:#f0dca6;font-size:.98rem;font-weight:700;line-height:1.7}
+@media(min-width:560px){.ready{font-size:1.02rem}}
 .rule{width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);margin:24px auto 0}
 /* chips */
 .chips{display:flex;gap:9px;overflow-x:auto;padding:16px 18px 18px;scrollbar-width:none;justify-content:center;flex-wrap:wrap}
@@ -138,7 +140,9 @@ footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outlin
 .vcard .p img{width:100%;height:100%;object-fit:cover}
 .vcard .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55));color:#fff}
 .vcard .play svg{width:42px;height:42px;fill:currentColor;opacity:.92;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
-.vcard .t{padding:10px 11px 12px;font-size:.92rem;line-height:1.6;font-weight:700}
+.vcard .t{padding:10px 11px 2px;font-size:.92rem;line-height:1.6;font-weight:700;display:block}
+.vcard .vt-src{display:block;padding:0 11px 12px;font-size:.76rem;color:var(--muted)}
+.vdur{position:absolute;inset-inline-start:6px;bottom:6px;background:rgba(0,0,0,.74);color:#fff;font-size:.7rem;padding:1px 7px;border-radius:999px}
 /* كارت الفيديو المميز جوه القسم */
 .vfeat{display:grid;grid-template-columns:104px 1fr;background:linear-gradient(180deg,rgba(217,185,106,.08),rgba(255,255,255,.03));border:1px solid rgba(217,185,106,.38);border-radius:var(--radius);overflow:hidden;margin-bottom:14px;transition:border-color .16s,transform .16s}
 .vfeat:hover,.vfeat:focus-visible{transform:translateY(-2px);border-color:var(--gold);outline:none}
@@ -154,6 +158,10 @@ footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outlin
 .vfeat .vf-src{font-size:.82rem;color:var(--muted)}
 .vfeat .vf-cta{margin-top:4px;font-size:.82rem;font-weight:700;color:var(--gold)}
 @media(min-width:560px){.vfeat{grid-template-columns:134px 1fr}}
+.pvwrap{margin-top:18px}
+.pvwrap .vplayer{max-width:300px;margin:0 auto}
+.pvkick{text-align:center;font-size:.8rem;font-weight:700;color:var(--gold);margin-bottom:8px}
+.pvwrap .vnote{font-size:.82rem;color:var(--muted);text-align:center;margin-top:8px}
 .vwrap{display:flex;justify-content:center}
 .vplayer{display:block;width:100%;height:auto;max-width:calc((100vh - 260px) * 9 / 16);max-height:calc(100vh - 260px);aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
 @media(max-width:560px){.vplayer{max-width:100%;max-height:none}}

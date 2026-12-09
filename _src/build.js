@@ -100,6 +100,7 @@ const videos = (Array.isArray(videosRaw) ? videosRaw : (videosRaw.videos || []))
   };
 });
 const videoOfCat = (id) => videos.find((v) => v.cat && v.cat.id === id) || null;
+const videoOfPost = (slug) => videos.find((v) => v.slug === slug) || null;
 const dur = (s) => { const t = Math.max(0, Math.round(Number(s) || 0)); return ar(Math.floor(t / 60)) + ':' + ar(String(t % 60).padStart(2, '0')); };
 
 // ---------- design ----------
@@ -236,6 +237,10 @@ footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outlin
 .vfeat .vf-src{font-size:.82rem;color:var(--muted)}
 .vfeat .vf-cta{margin-top:4px;font-size:.82rem;font-weight:700;color:var(--gold)}
 @media(min-width:560px){.vfeat{grid-template-columns:134px 1fr}}
+.pvwrap{margin-top:18px}
+.pvwrap .vplayer{max-width:300px;margin:0 auto}
+.pvkick{text-align:center;font-size:.8rem;font-weight:700;color:var(--gold);margin-bottom:8px}
+.pvwrap .vnote{font-size:.82rem;color:var(--muted);text-align:center;margin-top:8px}
 .vwrap{display:flex;justify-content:center}
 .vplayer{display:block;width:100%;height:auto;max-width:calc((100vh - 260px) * 9 / 16);max-height:calc(100vh - 260px);aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
 @media(max-width:560px){.vplayer{max-width:100%;max-height:none}}
@@ -441,6 +446,7 @@ function buildPost(p) {
   const older = i < posts.length - 1 ? posts[i + 1] : null;
   const fbShare = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(p.url);
   const waShare = 'https://wa.me/?text=' + encodeURIComponent(p.caption + '\n\n' + p.url);
+  const pv = videoOfPost(p.slug);
 
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -469,6 +475,15 @@ ${topbar('../../')}
 
   <img class="cardimg" src="card.webp" alt="${esc(p.ogTitle)}" width="1080" height="1350">
   <div class="dl"><a href="card.png" download>نزّل صورة الكارت</a></div>
+${pv ? `
+  <div class="pvwrap">
+    <div class="pvkick">فيديو المنشور</div>
+    <video class="vplayer" controls playsinline preload="metadata" poster="../../videos/${esc(pv.slug)}/poster.jpg" width="1080" height="1920">
+      <source src="../../videos/${esc(pv.slug)}/${esc(pv.videoFile)}" type="video/mp4">
+      متصفحك مش بيدعم تشغيل الفيديو.
+    </video>
+    <div class="vnote"><a href="../../videos/${esc(pv.slug)}/">صفحة الفيديو</a> · <a href="../../videos/${esc(pv.slug)}/${esc(pv.videoFile)}" download>نزّل الفيديو</a>${pv.audio_credit ? ` · ${esc(pv.audio_credit)}` : ''}</div>
+  </div>` : ''}
 
 ${shareBar(p.url, p.quote, 'شارك المنشور', 'الزرار بيفتح نافذة البوست في فيسبوك، وإنت اللي بتختار تنشر ولا تلغي.')}
 

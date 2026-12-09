@@ -123,6 +123,7 @@ h1,h2,h3,.amiri{font-family:"Amiri","Noto Naskh Arabic",Georgia,serif;font-weigh
 .top nav a:hover{color:var(--gold)}
 /* hero */
 .hero{text-align:center;padding:54px 0 30px}
+.hero .byline{font-size:.82rem;color:var(--muted);margin-bottom:12px;font-weight:600}
 .hero .kicker{display:inline-block;font-size:.82rem;letter-spacing:0;color:var(--gold);border:1px solid rgba(217,185,106,.35);border-radius:999px;padding:4px 14px;margin-bottom:18px}
 .hero h1{font-size:clamp(2.6rem,9vw,4.2rem);line-height:1.25}
 .hero .tag{color:var(--gold);font-size:1.12rem;font-weight:600;margin-top:6px}
@@ -204,8 +205,9 @@ footer .fb-brand{display:flex;align-items:center;justify-content:center;gap:8px;
 footer .mark{width:26px;height:26px;border-radius:8px;font-size:.95rem}
 footer a.c{color:var(--ink);border-bottom:1px dotted rgba(244,239,228,.35)}
 footer a.c:hover{color:var(--gold)}
-footer .wa{display:inline-block;margin-top:10px;color:var(--muted);border-bottom:1px dotted rgba(156,170,159,.45)}
-footer .wa:hover{color:var(--gold)}
+footer .wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:14px;background:#1f9d55;color:#fff;border-radius:999px;padding:11px 22px;font-weight:700;font-size:.95rem;box-shadow:0 8px 22px rgba(31,157,85,.22)}
+footer .wa-btn svg{width:20px;height:20px;fill:currentColor;flex:0 0 auto}
+footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outline:none}
 /* videos */
 .vgrid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
 @media(min-width:560px){.vgrid{grid-template-columns:repeat(3,1fr)}}
@@ -305,7 +307,7 @@ const topbar = (root) => `<header class="top"><div class="in">
 const footer = () => `<footer>
   <div class="fb-brand"><span class="mark">ز</span> ${esc(site.name)}</div>
   <div><a class="c" href="${esc(site.appsUrl)}"><span dir="ltr">© ${site.year} ${esc(site.owner)}</span></a> — كل الحقوق محفوظة.</div>
-  <a class="wa" href="${esc(site.wa)}" target="_blank" rel="noopener">يهمني رأيك</a>
+  <a class="wa-btn" href="${esc(site.wa)}?text=${encodeURIComponent('رأيي في زاد القلب إن...')}" target="_blank" rel="noopener">${ICON_WA}<span>يهمني رأيك</span></a>
 </footer>`;
 
 const copyScript = `<script>
@@ -352,7 +354,6 @@ function buildIndex() {
     .map((c) => `<a class="chip" href="#${c.id}">${esc(c.short)}${c.posts.length ? `<b>${ar(c.posts.length)}</b>` : ''}</a>`)
     .join('');
 
-  const firstPopulated = (byCat.find((c) => c.posts.length) || byCat[0]).id;
   const sections = byCat
     .map((c) => {
       const cards = c.posts
@@ -369,7 +370,7 @@ function buildIndex() {
         ? `${vfeat}<div class="grid">\n${cards}\n      </div>`
         : `${vfeat}<p class="empty">القسم متجهز — <b>${esc(c.name)}</b> هتنزل هنا أول ما المحتوى يوصل.</p>`;
       const countLabel = (c.posts.length ? ar(c.posts.length) + ' منشور' : 'قريبًا') + (cv ? ' · فيديو' : '');
-      const open = c.id === firstPopulated;
+      const open = false;
       return `    <details class="cat" id="${c.id}" style="--accent:${c.accent}"${open ? ' open' : ''}>
       <summary class="cat-h"><span class="dot"></span><span class="nm">${esc(c.name)}</span><span class="n">${countLabel}</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
       <p class="cat-p">${esc(c.desc)}</p>
@@ -397,6 +398,7 @@ ${head({
 ${topbar('')}
 <div class="wrap">
   <div class="hero">
+    <div class="byline"><span dir="ltr">Mo Khalefa Ai</span></div>
     <span class="kicker">محتوى جديد كل يوم</span>
     <h1>${esc(site.name)}</h1>
     <div class="tag">${esc(site.tagline)}</div>

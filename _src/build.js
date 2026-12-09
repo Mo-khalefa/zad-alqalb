@@ -129,6 +129,8 @@ h1,h2,h3,.amiri{font-family:"Amiri","Noto Naskh Arabic",Georgia,serif;font-weigh
 .hero h1{font-size:clamp(2.6rem,9vw,4.2rem);line-height:1.25}
 .hero .tag{color:var(--gold);font-size:1.12rem;font-weight:600;margin-top:6px}
 .hero p.lead{max-width:520px;margin:14px auto 0;color:var(--muted);font-size:1rem}
+.ready{display:inline-block;max-width:100%;margin-top:16px;padding:9px 20px;border-radius:14px;border:1px solid rgba(217,185,106,.5);background:rgba(217,185,106,.13);color:#f0dca6;font-size:.98rem;font-weight:700;line-height:1.7}
+@media(min-width:560px){.ready{font-size:1.02rem}}
 .rule{width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);margin:24px auto 0}
 /* chips */
 .chips{display:flex;gap:9px;overflow-x:auto;padding:16px 18px 18px;scrollbar-width:none;justify-content:center;flex-wrap:wrap}
@@ -423,6 +425,7 @@ ${topbar('')}
     <h1>${esc(site.name)}</h1>
     <div class="tag">${esc(site.tagline)}</div>
     <p class="lead">آية تقرأها، حديث تتعلمه، وحكمة تسكن القلب. كل منشور في صفحته، وكل كلمة معاها مصدرها.</p>
+    <div class="ready">منشورات جاهزة للنشر<br>على أي منصة تواصل اجتماعي</div>
     <div class="rule"></div>
   </div>
   <nav class="chips">${chips}</nav>

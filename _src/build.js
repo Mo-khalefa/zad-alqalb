@@ -56,6 +56,8 @@ if (fs.existsSync(contentFile)) {
       source_url2: /^https?:/i.test(r.url2 || '') ? r.url2 : '',
       image: r.image || '',
       note: r.note || '',
+      published: r.publish || '',
+      secondCard: Boolean(r.second_card),
     };
   });
 } else {
@@ -370,7 +372,7 @@ function buildIndex() {
         .map(
           (p) => `        <a class="pcard" href="posts/${esc(p.slug)}/">
           <div class="thumb"><img src="posts/${esc(p.slug)}/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
-          <div class="body" style="--accent:${c.accent}"><p class="q">${esc(p.title || p.quote)}</p><p class="a">${esc(p.attribution)}</p></div>
+          <div class="body" style="--accent:${c.accent}"><p class="q">${esc(p.title || p.quote)}</p><p class="a">${esc(p.attribution)}${p.published ? ` · <time datetime="${esc(p.published)}">${ar(p.published)}</time>` : ''}</p></div>
         </a>`
         )
         .join('\n');
@@ -381,7 +383,7 @@ function buildIndex() {
         ? `${vfeat}<div class="grid">\n${cards}\n      </div>`
         : `${vfeat}<p class="empty">القسم متجهز — <b>${esc(c.name)}</b> هتنزل هنا أول ما المحتوى يوصل.</p>`;
       const countLabel = (c.posts.length ? ar(c.posts.length) + ' منشور' : 'قريبًا') + (cvs.length ? ' · ' + ar(cvs.length) + ' فيديو' : '');
-      const open = false;
+      const open = c.id === byCat[0].id;
       return `    <details class="cat" id="${c.id}" style="--accent:${c.accent}"${open ? ' open' : ''}>
       <summary class="cat-h"><span class="dot"></span><span class="nm">${esc(c.name)}</span><span class="n">${countLabel}</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
       <p class="cat-p">${esc(c.desc)}</p>
@@ -422,7 +424,7 @@ ${topbar('')}
 <div class="wrap">
   <div class="hero">
     <div class="byline"><span dir="ltr">Mo Khalefa Ai</span></div>
-    <span class="kicker">محتوى جديد كل يوم</span>
+    <span class="kicker">${posts.some(p => p.published) ? 'المنشورات اليومية' : 'منشورات دينية موثقة'}</span>
     <h1>${esc(site.name)}</h1>
     <div class="tag">${esc(site.tagline)}</div>
     <p class="lead">آية تقرأها، حديث تتعلمه، وحكمة تسكن القلب. كل منشور في صفحته، وكل كلمة معاها مصدرها.</p>
@@ -478,7 +480,8 @@ ${topbar('../../')}
   </div>
 
   <img class="cardimg" src="card.webp" alt="${esc(p.ogTitle)}" width="1080" height="1350">
-  <div class="dl"><a href="card.png" download>نزّل صورة الكارت</a></div>
+  <div class="dl"><a href="card.png" download>${p.secondCard ? 'نزّل الكارت الأول' : 'نزّل صورة الكارت'}</a></div>
+${p.secondCard ? `<img class="cardimg" style="margin-top:16px" src="card-2.webp" alt="الصلاة الإبراهيمية، الجزء الثاني" width="1080" height="1350"><div class="dl"><a href="card-2.png" download>نزّل الكارت الثاني</a></div>` : ''}
 ${pv ? `
   <div class="pvwrap">
     <div class="pvkick">فيديو المنشور</div>
@@ -493,6 +496,7 @@ ${shareBar(p.url, p.quote, 'شارك المنشور', 'الزرار بيفتح �
 
   <div class="textbox">
     <blockquote class="quote">${esc(p.quote)}<span class="attr">${esc(p.attribution)}</span></blockquote>
+    ${p.note && p.published ? `<p class="hint">${esc(p.note)}</p>` : ''}
     ${p.commentary ? `<p class="comm">${esc(p.commentary)}</p>` : ''}
     ${p.tags ? `<p class="tags">${esc(p.tags)}</p>` : ''}
     <button class="btn ghost" type="button" data-copy="${esc(p.caption)}" data-label="انسخ نص المنشور كامل" style="margin-top:16px">انسخ نص المنشور كامل</button>
@@ -584,6 +588,7 @@ ${copyScript}
 // ---------- write ----------
 fs.writeFileSync(path.join(SITE, 'index.html'), buildIndex(), 'utf8');
 for (const p of posts) {
+  if (process.env.ZAD_ONLY_NEW === '1' && !process.env.ZAD_NEW_SLUGS.split(',').includes(p.slug)) continue;
   const dir = path.join(SITE, 'posts', p.slug);
   fs.mkdirSync(dir, { recursive: true });
   const card = path.join(HERE, 'cards', path.basename(p.image || p.slug + '.png'));
@@ -591,10 +596,15 @@ for (const p of posts) {
   execFileSync('magick', [card, '-quality', '86', path.join(dir, 'card.webp')]);
   execFileSync('magick', [card, '-resize', '440x550', '-quality', '82', path.join(dir, 'thumb.webp')]);
   fs.copyFileSync(card, path.join(dir, 'card.png'));
+  if (p.secondCard) {
+    const second = path.join(HERE, 'cards', p.slug + '-2.png');
+    fs.copyFileSync(second, path.join(dir, 'card-2.png'));
+    execFileSync('magick', [second, '-quality', '86', path.join(dir, 'card-2.webp')]);
+  }
   fs.writeFileSync(path.join(dir, 'index.html'), buildPost(p), 'utf8');
 }
 const vdir = path.join(HERE, 'videos');
-for (const v of videos) {
+if (process.env.ZAD_ONLY_NEW !== '1') for (const v of videos) {
   const out = path.join(SITE, 'videos', v.slug);
   fs.mkdirSync(out, { recursive: true });
   const posterSrc = path.join(vdir, v.posterFile);

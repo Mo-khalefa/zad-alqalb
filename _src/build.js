@@ -214,6 +214,10 @@ footer .wa-btn{display:inline-flex;align-items:center;justify-content:center;gap
 footer .wa-btn svg{width:20px;height:20px;fill:currentColor;flex:0 0 auto}
 footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outline:none}
 /* videos */
+.pcard.extra-card{display:none}
+.morebtn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:16px 0 4px;padding:13px 16px;font-family:inherit;font-weight:700;font-size:.95rem;color:#d9b96a;background:rgba(217,185,106,.07);border:1px solid rgba(217,185,106,.34);border-radius:14px;cursor:pointer;transition:background .16s}
+.morebtn:hover,.morebtn:focus-visible{background:rgba(217,185,106,.14)}
+.morebtn b{font-weight:700;font-size:.85rem;opacity:.78}
 .vgrid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
 @media(min-width:560px){.vgrid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.vgrid{grid-template-columns:repeat(4,1fr)}}
@@ -331,6 +335,19 @@ document.querySelectorAll('.chip').forEach(function(a){
 });
 if(location.hash){openSection(location.hash.slice(1));}
 window.addEventListener('hashchange',function(){openSection(location.hash.slice(1));});
+function zadAr(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+document.querySelectorAll('.morebtn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var grid=document.getElementById(b.getAttribute('data-target'));
+    if(!grid){return;}
+    var hid=grid.querySelectorAll('.pcard.extra-card'), shown=0;
+    for(var i=0;i<hid.length&&shown<6;i++){hid[i].classList.remove('extra-card');shown++;}
+    var left=grid.querySelectorAll('.pcard.extra-card').length;
+    var cnt=b.querySelector('b');
+    if(cnt){cnt.textContent='+'+zadAr(left);}
+    if(!left){b.parentNode.removeChild(b);}
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   var t=b.querySelector('span')||b;
   var label=b.getAttribute('data-label')||t.textContent;
@@ -368,19 +385,22 @@ function buildIndex() {
 
   const sections = byCat
     .map((c) => {
-      const cards = c.posts
-        .map(
+      const cards = c.posts.map(
           (p) => `        <a class="pcard" href="posts/${esc(p.slug)}/">
           <div class="thumb"><img src="posts/${esc(p.slug)}/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:${c.accent}"><p class="q">${esc(p.title || p.quote)}</p><p class="a">${esc(p.attribution)}${p.published ? ` · <time datetime="${esc(p.published)}">${ar(p.published)}</time>` : ''}</p></div>
         </a>`
-        )
-        .join('\n');
+        );
+      const allCards = cards.map((h, i) => (i < 6 ? h : h.replace('class="pcard"', 'class="pcard extra-card"'))).join('\n');
+      const hiddenCount = Math.max(0, cards.length - 6);
+      const moreBlock = hiddenCount
+        ? `\n      <button class="morebtn" type="button" data-target="grid-${c.id}"><span class="mt">عرض المزيد</span> <b>+${ar(hiddenCount)}</b></button>`
+        : '';
       const cvs = videos.filter((v) => v.cat && v.cat.id === c.id);
       const cv = cvs[0] || null;
       const vfeat = cv ? featVideo(cv) + '\n' : '';
       const inner = c.posts.length
-        ? `${vfeat}<div class="grid">\n${cards}\n      </div>`
+        ? `${vfeat}<div class="grid" id="grid-${c.id}">\n${allCards}\n      </div>${moreBlock}`
         : `${vfeat}<p class="empty">القسم متجهز — <b>${esc(c.name)}</b> هتنزل هنا أول ما المحتوى يوصل.</p>`;
       const countLabel = (c.posts.length ? ar(c.posts.length) + ' منشور' : 'قريبًا') + (cvs.length ? ' · ' + ar(cvs.length) + ' فيديو' : '');
       const open = c.id === byCat[0].id;
@@ -604,7 +624,9 @@ for (const p of posts) {
   fs.writeFileSync(path.join(dir, 'index.html'), buildPost(p), 'utf8');
 }
 const vdir = path.join(HERE, 'videos');
-if (process.env.ZAD_ONLY_NEW !== '1') for (const v of videos) {
+const onlyVids = process.env.ZAD_NEW_VIDEO_SLUGS ? process.env.ZAD_NEW_VIDEO_SLUGS.split(',') : null;
+if (process.env.ZAD_ONLY_NEW !== '1' || onlyVids) for (const v of videos) {
+  if (onlyVids && !onlyVids.includes(v.slug)) continue;
   const out = path.join(SITE, 'videos', v.slug);
   fs.mkdirSync(out, { recursive: true });
   const posterSrc = path.join(vdir, v.posterFile);

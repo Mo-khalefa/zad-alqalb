@@ -131,6 +131,10 @@ footer .wa-btn{display:inline-flex;align-items:center;justify-content:center;gap
 footer .wa-btn svg{width:20px;height:20px;fill:currentColor;flex:0 0 auto}
 footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outline:none}
 /* videos */
+.pcard.extra-card{display:none}
+.morebtn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:16px 0 4px;padding:13px 16px;font-family:inherit;font-weight:700;font-size:.95rem;color:#d9b96a;background:rgba(217,185,106,.07);border:1px solid rgba(217,185,106,.34);border-radius:14px;cursor:pointer;transition:background .16s}
+.morebtn:hover,.morebtn:focus-visible{background:rgba(217,185,106,.14)}
+.morebtn b{font-weight:700;font-size:.85rem;opacity:.78}
 .vgrid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
 @media(min-width:560px){.vgrid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.vgrid{grid-template-columns:repeat(4,1fr)}}
@@ -188,7 +192,7 @@ footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outlin
     <div class="ready">منشورات جاهزة للنشر<br>على أي منصة تواصل اجتماعي</div>
     <div class="rule"></div>
   </div>
-  <nav class="chips"><a class="chip" href="#ayat">آيات<b>١١</b></a><a class="chip" href="#hadith">أحاديث<b>٨</b></a><a class="chip" href="#dua">أدعية<b>٥</b></a><a class="chip" href="#adhkar">أذكار<b>٤</b></a><a class="chip" href="#hikma">حكم<b>١٢</b></a><a class="chip" href="#mawiza">مواعظ<b>٢</b></a><a class="chip" href="#videos">فيديوهات<b>٣٩</b></a></nav>
+  <nav class="chips"><a class="chip" href="#ayat">آيات<b>١١</b></a><a class="chip" href="#hadith">أحاديث<b>٨</b></a><a class="chip" href="#dua">أدعية<b>٥</b></a><a class="chip" href="#adhkar">أذكار<b>٤</b></a><a class="chip" href="#hikma">حكم<b>١٢</b></a><a class="chip" href="#mawiza">مواعظ<b>٢</b></a><a class="chip" href="#videos">فيديوهات<b>٤١</b></a></nav>
   <main>
     <details class="cat" id="ayat" style="--accent:#d9b96a" open>
       <summary class="cat-h"><span class="dot"></span><span class="nm">آيات</span><span class="n">١١ منشور · ١١ فيديو</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
@@ -198,7 +202,7 @@ footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outlin
         <span class="vf-thumb"><img src="videos/ayah-01/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vf-dur">٠:١٧</span></span>
         <span class="vf-body"><span class="vf-kicker"><b>فيديو</b>آيات</span><span class="vf-title">مع العسر يسر</span><span class="vf-src">سورة الشرح: ٥-٦</span><span class="vf-cta">شغّل الفيديو ›</span></span>
       </a>
-<div class="grid">
+<div class="grid" id="grid-ayat">
         <a class="pcard" href="posts/ayah-01/">
           <div class="thumb"><img src="posts/ayah-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#d9b96a"><p class="q">مع العسر يسر</p><p class="a">سورة الشرح: ٥-٦</p></div>
@@ -223,38 +227,39 @@ footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outlin
           <div class="thumb"><img src="posts/ayah-06/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#d9b96a"><p class="q">والذين جاهدوا فينا</p><p class="a">سورة العنكبوت: ٦٩</p></div>
         </a>
-        <a class="pcard" href="posts/ayah-07/">
+        <a class="pcard extra-card" href="posts/ayah-07/">
           <div class="thumb"><img src="posts/ayah-07/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#d9b96a"><p class="q">فاذكروني أذكركم</p><p class="a">سورة البقرة: ١٥٢</p></div>
         </a>
-        <a class="pcard" href="posts/ayah-08/">
+        <a class="pcard extra-card" href="posts/ayah-08/">
           <div class="thumb"><img src="posts/ayah-08/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#d9b96a"><p class="q">لئن شكرتم لأزيدنكم</p><p class="a">سورة إبراهيم: ٧</p></div>
         </a>
-        <a class="pcard" href="posts/ayah-09/">
+        <a class="pcard extra-card" href="posts/ayah-09/">
           <div class="thumb"><img src="posts/ayah-09/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#d9b96a"><p class="q">وإن يمسسك الله بضر</p><p class="a">سورة الأنعام: ١٧</p></div>
         </a>
-        <a class="pcard" href="posts/ayah-10/">
+        <a class="pcard extra-card" href="posts/ayah-10/">
           <div class="thumb"><img src="posts/ayah-10/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#d9b96a"><p class="q">ادعوني أستجب لكم</p><p class="a">سورة غافر: ٦٠</p></div>
         </a>
-        <a class="pcard" href="posts/ayah-11/">
+        <a class="pcard extra-card" href="posts/ayah-11/">
           <div class="thumb"><img src="posts/ayah-11/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#d9b96a"><p class="q">إلا ليعبدون</p><p class="a">سورة الذاريات: ٥٦</p></div>
         </a>
       </div>
+      <button class="morebtn" type="button" data-target="grid-ayat"><span class="mt">عرض المزيد</span> <b>+٥</b></button>
       </div>
     </details>
     <details class="cat" id="hadith" style="--accent:#8fcbb2">
-      <summary class="cat-h"><span class="dot"></span><span class="nm">أحاديث صحيحة</span><span class="n">٨ منشور · ٧ فيديو</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
+      <summary class="cat-h"><span class="dot"></span><span class="nm">أحاديث صحيحة</span><span class="n">٨ منشور · ٨ فيديو</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
       <p class="cat-p">حديث ثابت من الصحيحين وغيرهما</p>
       <div class="posts-inner">
-            <a class="vfeat" href="videos/hadith-01/">
-        <span class="vf-thumb"><img src="videos/hadith-01/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vf-dur">٠:١٥</span></span>
-        <span class="vf-body"><span class="vf-kicker"><b>فيديو</b>أحاديث صحيحة</span><span class="vf-title">من أحب لأخيه ما يحب لنفسه</span><span class="vf-src">صحيح البخاري: ١٣</span><span class="vf-cta">شغّل الفيديو ›</span></span>
+            <a class="vfeat" href="videos/friday-ghusl/">
+        <span class="vf-thumb"><img src="videos/friday-ghusl/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vf-dur">٠:٠٦</span></span>
+        <span class="vf-body"><span class="vf-kicker"><b>فيديو</b>أحاديث صحيحة</span><span class="vf-title">الغسل قبل الذهاب إلى الجمعة</span><span class="vf-src">صحيح البخاري: ٨٧٧</span><span class="vf-cta">شغّل الفيديو ›</span></span>
       </a>
-<div class="grid">
+<div class="grid" id="grid-hadith">
         <a class="pcard" href="posts/friday-ghusl/">
           <div class="thumb"><img src="posts/friday-ghusl/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#8fcbb2"><p class="q">الغسل قبل الذهاب إلى الجمعة</p><p class="a">صحيح البخاري: ٨٧٧ · <time datetime="2026-12-10">٢٠٢٦-١٢-١٠</time></p></div>
@@ -279,26 +284,27 @@ footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outlin
           <div class="thumb"><img src="posts/hadith-05/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#8fcbb2"><p class="q">رحمة الله سبقت غضبه</p><p class="a">صحيح البخاري: ٧٤٢٢</p></div>
         </a>
-        <a class="pcard" href="posts/hadith-06/">
+        <a class="pcard extra-card" href="posts/hadith-06/">
           <div class="thumb"><img src="posts/hadith-06/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#8fcbb2"><p class="q">من دعا إلى هدى</p><p class="a">صحيح مسلم: ٢٦٧٤</p></div>
         </a>
-        <a class="pcard" href="posts/hadith-07/">
+        <a class="pcard extra-card" href="posts/hadith-07/">
           <div class="thumb"><img src="posts/hadith-07/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#8fcbb2"><p class="q">اتقوا النار ولو بشق تمرة</p><p class="a">صحيح البخاري: ١٤١٧</p></div>
         </a>
       </div>
+      <button class="morebtn" type="button" data-target="grid-hadith"><span class="mt">عرض المزيد</span> <b>+٢</b></button>
       </div>
     </details>
     <details class="cat" id="dua" style="--accent:#b9a6e0">
-      <summary class="cat-h"><span class="dot"></span><span class="nm">أدعية</span><span class="n">٥ منشور · ٤ فيديو</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
+      <summary class="cat-h"><span class="dot"></span><span class="nm">أدعية</span><span class="n">٥ منشور · ٥ فيديو</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
       <p class="cat-p">دعاء مأثور عن النبي ﷺ</p>
       <div class="posts-inner">
-            <a class="vfeat" href="videos/dua-01/">
-        <span class="vf-thumb"><img src="videos/dua-01/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vf-dur">٠:٢٨</span></span>
-        <span class="vf-body"><span class="vf-kicker"><b>فيديو</b>أدعية</span><span class="vf-title">دعاء ذي النون</span><span class="vf-src">سورة الأنبياء: ٨٧</span><span class="vf-cta">شغّل الفيديو ›</span></span>
+            <a class="vfeat" href="videos/salawat-family/">
+        <span class="vf-thumb"><img src="videos/salawat-family/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vf-dur">٠:٢٢</span></span>
+        <span class="vf-body"><span class="vf-kicker"><b>فيديو</b>أدعية</span><span class="vf-title">الصلاة على النبي ﷺ وأزواجه وذريته</span><span class="vf-src">صحيح البخاري: ٦٣٦٠</span><span class="vf-cta">شغّل الفيديو ›</span></span>
       </a>
-<div class="grid">
+<div class="grid" id="grid-dua">
         <a class="pcard" href="posts/salawat-family/">
           <div class="thumb"><img src="posts/salawat-family/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#b9a6e0"><p class="q">الصلاة على النبي ﷺ وأزواجه وذريته</p><p class="a">صحيح البخاري: ٦٣٦٠ · <time datetime="2026-12-10">٢٠٢٦-١٢-١٠</time></p></div>
@@ -330,7 +336,7 @@ footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outlin
         <span class="vf-thumb"><img src="videos/dhikr-02/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vf-dur">٠:١٥</span></span>
         <span class="vf-body"><span class="vf-kicker"><b>فيديو</b>أذكار</span><span class="vf-title">باسمك اللهم أموت وأحيا</span><span class="vf-src">صحيح البخاري: ٦٣٢٤</span><span class="vf-cta">شغّل الفيديو ›</span></span>
       </a>
-<div class="grid">
+<div class="grid" id="grid-adhkar">
         <a class="pcard" href="posts/dhikr-01/">
           <div class="thumb"><img src="posts/dhikr-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#8fb4e0"><p class="q">أمسينا وأمسى الملك لله</p><p class="a">صحيح مسلم: ٢٧٢٣</p></div>
@@ -358,7 +364,7 @@ footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outlin
         <span class="vf-thumb"><img src="videos/hikma-01/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vf-dur">٠:٢٢</span></span>
         <span class="vf-body"><span class="vf-kicker"><b>فيديو</b>حكم وأقوال</span><span class="vf-title">إضاعة الوقت</span><span class="vf-src">ابن قيم الجوزية — الفوائد</span><span class="vf-cta">شغّل الفيديو ›</span></span>
       </a>
-<div class="grid">
+<div class="grid" id="grid-hikma">
         <a class="pcard" href="posts/hikma-01/">
           <div class="thumb"><img src="posts/hikma-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#e0a97f"><p class="q">إضاعة الوقت</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
@@ -383,31 +389,32 @@ footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outlin
           <div class="thumb"><img src="posts/hikma-06/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#e0a97f"><p class="q">بشهوة ساعة</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
         </a>
-        <a class="pcard" href="posts/hikma-07/">
+        <a class="pcard extra-card" href="posts/hikma-07/">
           <div class="thumb"><img src="posts/hikma-07/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#e0a97f"><p class="q">ما حك جلدك مثل ظفرك</p><p class="a">الشافعي — مناقب الشافعي للبيهقي</p></div>
         </a>
-        <a class="pcard" href="posts/hikma-08/">
+        <a class="pcard extra-card" href="posts/hikma-08/">
           <div class="thumb"><img src="posts/hikma-08/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#e0a97f"><p class="q">الستر</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
         </a>
-        <a class="pcard" href="posts/hikma-09/">
+        <a class="pcard extra-card" href="posts/hikma-09/">
           <div class="thumb"><img src="posts/hikma-09/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#e0a97f"><p class="q">قبل اللقاء</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
         </a>
-        <a class="pcard" href="posts/hikma-10/">
+        <a class="pcard extra-card" href="posts/hikma-10/">
           <div class="thumb"><img src="posts/hikma-10/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#e0a97f"><p class="q">إذا خفته أنست به</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
         </a>
-        <a class="pcard" href="posts/hikma-11/">
+        <a class="pcard extra-card" href="posts/hikma-11/">
           <div class="thumb"><img src="posts/hikma-11/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#e0a97f"><p class="q">العلم والعمل</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
         </a>
-        <a class="pcard" href="posts/hikma-12/">
+        <a class="pcard extra-card" href="posts/hikma-12/">
           <div class="thumb"><img src="posts/hikma-12/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#e0a97f"><p class="q">من لم ينتفع بعينه</p><p class="a">ابن قيم الجوزية — الفوائد</p></div>
         </a>
       </div>
+      <button class="morebtn" type="button" data-target="grid-hikma"><span class="mt">عرض المزيد</span> <b>+٦</b></button>
       </div>
     </details>
     <details class="cat" id="mawiza" style="--accent:#9fb98f">
@@ -418,7 +425,7 @@ footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outlin
         <span class="vf-thumb"><img src="videos/mawiza-01/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="vf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vf-dur">٠:١٥</span></span>
         <span class="vf-body"><span class="vf-kicker"><b>فيديو</b>مواعظ</span><span class="vf-title">كن في الدنيا كأنك غريب</span><span class="vf-src">صحيح البخاري: ٦٤١٦</span><span class="vf-cta">شغّل الفيديو ›</span></span>
       </a>
-<div class="grid">
+<div class="grid" id="grid-mawiza">
         <a class="pcard" href="posts/mawiza-01/">
           <div class="thumb"><img src="posts/mawiza-01/thumb.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></div>
           <div class="body" style="--accent:#9fb98f"><p class="q">كن في الدنيا كأنك غريب</p><p class="a">صحيح البخاري: ٦٤١٦</p></div>
@@ -431,10 +438,12 @@ footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outlin
       </div>
     </details>
     <details class="cat" id="videos" style="--accent:#d8a0a0">
-      <summary class="cat-h"><span class="dot"></span><span class="nm">فيديوهات</span><span class="n">٣٩ فيديو</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
+      <summary class="cat-h"><span class="dot"></span><span class="nm">فيديوهات</span><span class="n">٤١ فيديو</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
       <p class="cat-p">كل الفيديوهات في مكان واحد — تشغّل أي واحد منهم هنا أو تشاركه.</p>
       <div class="posts-inner">
         <div class="vgrid">
+          <a class="vcard" href="videos/friday-ghusl/"><span class="p"><img src="videos/friday-ghusl/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vdur">٠:٠٦</span></span><span class="t">الغسل قبل الذهاب إلى الجمعة</span><span class="vt-src">أحاديث صحيحة · صحيح البخاري: ٨٧٧</span></a>
+          <a class="vcard" href="videos/salawat-family/"><span class="p"><img src="videos/salawat-family/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vdur">٠:٢٢</span></span><span class="t">الصلاة على النبي ﷺ وأزواجه وذريته</span><span class="vt-src">أدعية · صحيح البخاري: ٦٣٦٠</span></a>
           <a class="vcard" href="videos/ayah-01/"><span class="p"><img src="videos/ayah-01/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vdur">٠:١٧</span></span><span class="t">مع العسر يسر</span><span class="vt-src">آيات · سورة الشرح: ٥-٦</span></a>
           <a class="vcard" href="videos/hadith-01/"><span class="p"><img src="videos/hadith-01/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vdur">٠:١٥</span></span><span class="t">من أحب لأخيه ما يحب لنفسه</span><span class="vt-src">أحاديث صحيحة · صحيح البخاري: ١٣</span></a>
           <a class="vcard" href="videos/hikma-01/"><span class="p"><img src="videos/hikma-01/poster.webp" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="vdur">٠:٢٢</span></span><span class="t">إضاعة الوقت</span><span class="vt-src">حكم وأقوال · ابن قيم الجوزية — الفوائد</span></a>
@@ -505,6 +514,19 @@ document.querySelectorAll('.chip').forEach(function(a){
 });
 if(location.hash){openSection(location.hash.slice(1));}
 window.addEventListener('hashchange',function(){openSection(location.hash.slice(1));});
+function zadAr(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+document.querySelectorAll('.morebtn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var grid=document.getElementById(b.getAttribute('data-target'));
+    if(!grid){return;}
+    var hid=grid.querySelectorAll('.pcard.extra-card'), shown=0;
+    for(var i=0;i<hid.length&&shown<6;i++){hid[i].classList.remove('extra-card');shown++;}
+    var left=grid.querySelectorAll('.pcard.extra-card').length;
+    var cnt=b.querySelector('b');
+    if(cnt){cnt.textContent='+'+zadAr(left);}
+    if(!left){b.parentNode.removeChild(b);}
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   var t=b.querySelector('span')||b;
   var label=b.getAttribute('data-label')||t.textContent;

@@ -290,22 +290,34 @@ const shareBar = (url, text, heading, hint) => {
 
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap">`;
 
-const head = ({ title, desc, canonical, ogTitle, ogDesc, ogImage, ogW = 1200, ogH = 630, root }) => `<meta charset="utf-8">
+const head = ({ title, desc, canonical, ogTitle, ogDesc, ogImage, ogW = 1200, ogH = 630, root, ogType = 'article', video = null }) => `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical)}">
-<meta property="og:type" content="article">
+<meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="${esc(ogTitle)}">
 <meta property="og:description" content="${esc(ogDesc)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:image" content="${esc(abs(ogImage))}">
+<meta property="og:image:secure_url" content="${esc(abs(ogImage))}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="${ogW}">
 <meta property="og:image:height" content="${ogH}">
-<meta property="og:image:alt" content="${esc(ogTitle)}">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="${esc(ogTitle)}">${video ? `
+<meta property="og:video" content="${esc(video.url)}">
+<meta property="og:video:secure_url" content="${esc(video.url)}">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="${video.w}">
+<meta property="og:video:height" content="${video.h}">` : ''}
+${video ? `<meta name="twitter:card" content="player">
+<meta name="twitter:player" content="${esc(video.page)}">
+<meta name="twitter:player:width" content="1080">
+<meta name="twitter:player:height" content="1920">
+<meta name="twitter:player:stream" content="${esc(video.url)}">
+<meta name="twitter:player:stream:content_type" content="video/mp4">` : `<meta name="twitter:card" content="summary_large_image">`}
 <meta name="twitter:title" content="${esc(ogTitle)}">
 <meta name="twitter:description" content="${esc(ogDesc)}">
 <meta name="twitter:image" content="${esc(abs(ogImage))}">
@@ -483,10 +495,12 @@ ${head({
     canonical: p.url,
     ogTitle: p.ogTitle,
     ogDesc: p.commentary || p.cat.desc,
-    ogImage: p.url + 'card.png',
-    ogW: 1080,
-    ogH: 1350,
+    ogImage: p.url + 'og.jpg',
+    ogW: 1200,
+    ogH: 630,
     root: '../../',
+    ogType: 'article',
+    video: pv ? { url: abs('videos/' + pv.slug + '/' + pv.videoFile), page: abs('videos/' + pv.slug + '/'), w: 1080, h: 1920 } : null,
   })}
 </head>
 <body>
@@ -554,10 +568,12 @@ ${head({
     canonical: v.url,
     ogTitle: `${v.title} — فيديو`,
     ogDesc: v.sourceLine || site.desc,
-    ogImage: v.url + 'poster.jpg',
-    ogW: 1080,
-    ogH: 1920,
+    ogImage: v.url + 'og.jpg',
+    ogW: 1200,
+    ogH: 630,
     root: '../../',
+    ogType: 'video.other',
+    video: { url: v.url + v.videoFile, page: v.url, w: 1080, h: 1920 },
   })}
 </head>
 <body>
@@ -616,6 +632,8 @@ for (const p of posts) {
   execFileSync('magick', [card, '-quality', '86', path.join(dir, 'card.webp')]);
   execFileSync('magick', [card, '-resize', '440x550', '-quality', '82', path.join(dir, 'thumb.webp')]);
   fs.copyFileSync(card, path.join(dir, 'card.png'));
+  const ogImg = path.join(HERE, 'og', p.slug + '.jpg');
+  if (fs.existsSync(ogImg)) fs.copyFileSync(ogImg, path.join(dir, 'og.jpg'));
   if (p.secondCard) {
     const second = path.join(HERE, 'cards', p.slug + '-2.png');
     fs.copyFileSync(second, path.join(dir, 'card-2.png'));
@@ -636,6 +654,8 @@ if (process.env.ZAD_ONLY_NEW !== '1' || onlyVids) for (const v of videos) {
   fs.copyFileSync(posterSrc, path.join(out, 'poster.jpg'));
   execFileSync('magick', [posterSrc, '-resize', '540x960', '-quality', '82', path.join(out, 'poster.webp')]);
   fs.copyFileSync(videoSrc, path.join(out, path.basename(v.videoFile)));
+  const ogVid = path.join(HERE, 'og', v.slug + '.jpg');
+  if (fs.existsSync(ogVid)) fs.copyFileSync(ogVid, path.join(out, 'og.jpg'));
   fs.writeFileSync(path.join(out, 'index.html'), buildVideo(v), 'utf8');
 }
 console.log('built zad-alqalb: index.html + ' + posts.length + ' post pages + ' + videos.length + ' video pages');

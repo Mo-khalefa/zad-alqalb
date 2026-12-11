@@ -6,20 +6,32 @@
 <title>فاذكروني أذكركم — فيديو | زاد القلب</title>
 <meta name="description" content="سورة البقرة: ١٥٢">
 <link rel="canonical" href="https://mo-khalefa.github.io/zad-alqalb/videos/ayah-07/">
-<meta property="og:type" content="article">
+<meta property="og:type" content="video.other">
 <meta property="og:site_name" content="زاد القلب">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="فاذكروني أذكركم — فيديو">
 <meta property="og:description" content="سورة البقرة: ١٥٢">
 <meta property="og:url" content="https://mo-khalefa.github.io/zad-alqalb/videos/ayah-07/">
-<meta property="og:image" content="https://mo-khalefa.github.io/zad-alqalb/videos/ayah-07/poster.jpg">
-<meta property="og:image:width" content="1080">
-<meta property="og:image:height" content="1920">
+<meta property="og:image" content="https://mo-khalefa.github.io/zad-alqalb/videos/ayah-07/og.jpg">
+<meta property="og:image:secure_url" content="https://mo-khalefa.github.io/zad-alqalb/videos/ayah-07/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="فاذكروني أذكركم — فيديو">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:video" content="https://mo-khalefa.github.io/zad-alqalb/videos/ayah-07/ayah-07.mp4">
+<meta property="og:video:secure_url" content="https://mo-khalefa.github.io/zad-alqalb/videos/ayah-07/ayah-07.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1080">
+<meta property="og:video:height" content="1920">
+<meta name="twitter:card" content="player">
+<meta name="twitter:player" content="https://mo-khalefa.github.io/zad-alqalb/videos/ayah-07/">
+<meta name="twitter:player:width" content="1080">
+<meta name="twitter:player:height" content="1920">
+<meta name="twitter:player:stream" content="https://mo-khalefa.github.io/zad-alqalb/videos/ayah-07/ayah-07.mp4">
+<meta name="twitter:player:stream:content_type" content="video/mp4">
 <meta name="twitter:title" content="فاذكروني أذكركم — فيديو">
 <meta name="twitter:description" content="سورة البقرة: ١٥٢">
-<meta name="twitter:image" content="https://mo-khalefa.github.io/zad-alqalb/videos/ayah-07/poster.jpg">
+<meta name="twitter:image" content="https://mo-khalefa.github.io/zad-alqalb/videos/ayah-07/og.jpg">
 <meta name="theme-color" content="#0a0f0c">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap">
@@ -131,6 +143,10 @@ footer .wa-btn{display:inline-flex;align-items:center;justify-content:center;gap
 footer .wa-btn svg{width:20px;height:20px;fill:currentColor;flex:0 0 auto}
 footer .wa-btn:hover,footer .wa-btn:focus-visible{filter:brightness(1.08);outline:none}
 /* videos */
+.pcard.extra-card{display:none}
+.morebtn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:16px 0 4px;padding:13px 16px;font-family:inherit;font-weight:700;font-size:.95rem;color:#d9b96a;background:rgba(217,185,106,.07);border:1px solid rgba(217,185,106,.34);border-radius:14px;cursor:pointer;transition:background .16s}
+.morebtn:hover,.morebtn:focus-visible{background:rgba(217,185,106,.14)}
+.morebtn b{font-weight:700;font-size:.85rem;opacity:.78}
 .vgrid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
 @media(min-width:560px){.vgrid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.vgrid{grid-template-columns:repeat(4,1fr)}}
@@ -244,6 +260,19 @@ document.querySelectorAll('.chip').forEach(function(a){
 });
 if(location.hash){openSection(location.hash.slice(1));}
 window.addEventListener('hashchange',function(){openSection(location.hash.slice(1));});
+function zadAr(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+document.querySelectorAll('.morebtn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var grid=document.getElementById(b.getAttribute('data-target'));
+    if(!grid){return;}
+    var hid=grid.querySelectorAll('.pcard.extra-card'), shown=0;
+    for(var i=0;i<hid.length&&shown<6;i++){hid[i].classList.remove('extra-card');shown++;}
+    var left=grid.querySelectorAll('.pcard.extra-card').length;
+    var cnt=b.querySelector('b');
+    if(cnt){cnt.textContent='+'+zadAr(left);}
+    if(!left){b.parentNode.removeChild(b);}
+  });
+});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   var t=b.querySelector('span')||b;
   var label=b.getAttribute('data-label')||t.textContent;

@@ -2,6 +2,66 @@
   "_note": "كل فيديو = عنصر هنا. slug (نفس slug المنشور), section (id القسم), poster (ملف في _src/videos/), video (mp4 في _src/videos/). النص والمصدر بيتاخدوا من content.json بالـ slug. شغّل node _src/build.js بعد الإضافة.",
   "videos": [
     {
+      "slug": "richness-of-the-soul",
+      "section": "mawiza",
+      "title": "غنى النفس",
+      "source_line": "صحيح البخاري: ٦٤٤٦",
+      "ref": "صحيح البخاري، حديث 6446",
+      "source_url": "https://sunnah.com/bukhari:6446",
+      "duration_seconds": 42.56,
+      "poster": "richness-of-the-soul-poster.jpg",
+      "video": "richness-of-the-soul.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "anger-and-its-limits",
+      "section": "hikma",
+      "title": "للغضب حد",
+      "source_line": "ابن القيم، الفوائد: ص ١٤٠",
+      "ref": "ابن قيم الجوزية، الفوائد، طبعة دار الكتب العلمية، ص 140",
+      "source_url": "https://shamela.ws/new.php/book/6832/137",
+      "duration_seconds": 42.24,
+      "poster": "anger-and-its-limits-poster.jpg",
+      "video": "anger-and-its-limits.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "salawat-ibrahimiyyah",
+      "section": "adhkar",
+      "title": "الصلاة الإبراهيمية",
+      "source_line": "صحيح البخاري: ٣٣٧٠",
+      "ref": "صحيح البخاري، حديث 3370",
+      "source_url": "https://sunnah.com/bukhari:3370",
+      "duration_seconds": 48.6,
+      "poster": "salawat-ibrahimiyyah-poster.jpg",
+      "video": "salawat-ibrahimiyyah.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "dua-good-in-both-worlds",
+      "section": "dua",
+      "title": "دعاء الحسنة في الدنيا والآخرة",
+      "source_line": "صحيح البخاري: ٦٣٨٩",
+      "ref": "صحيح البخاري، حديث 6389",
+      "source_url": "https://sunnah.com/bukhari:6389",
+      "duration_seconds": 40.52,
+      "poster": "dua-good-in-both-worlds-poster.jpg",
+      "video": "dua-good-in-both-worlds.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "kind-word",
+      "section": "hadith",
+      "title": "الكلمة الطيبة صدقة",
+      "source_line": "صحيح البخاري: ٢٩٨٩",
+      "ref": "صحيح البخاري، حديث 2989",
+      "source_url": "https://sunnah.com/bukhari:2989",
+      "duration_seconds": 44.88,
+      "poster": "kind-word-poster.jpg",
+      "video": "kind-word.mp4",
+      "audio": "voice-over"
+    },
+    {
       "slug": "ayah-patience-prayer",
       "section": "ayat",
       "title": "استعينوا بالصبر والصلاة",

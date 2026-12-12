@@ -2,6 +2,18 @@
   "_note": "كل فيديو = عنصر هنا. slug (نفس slug المنشور), section (id القسم), poster (ملف في _src/videos/), video (mp4 في _src/videos/). النص والمصدر بيتاخدوا من content.json بالـ slug. شغّل node _src/build.js بعد الإضافة.",
   "videos": [
     {
+      "slug": "rajab-03-dua-fi-al-shahr-al-haram",
+      "section": "dua",
+      "title": "الثالث من رجب: دعاء في الشهر الحرام",
+      "source_line": "سورة الكهف: ١٠",
+      "ref": "القرآن الكريم، سورة الكهف: ١٠",
+      "source_url": "https://quran.com/18/10",
+      "duration_seconds": 57.48,
+      "poster": "rajab-03-dua-fi-al-shahr-al-haram-poster.jpg",
+      "video": "rajab-03-dua-fi-al-shahr-al-haram.mp4",
+      "audio": "voice-over"
+    },
+    {
       "slug": "richness-of-the-soul",
       "section": "mawiza",
       "title": "غنى النفس",

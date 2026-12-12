@@ -2,6 +2,19 @@
   "_note": "كل فيديو = عنصر هنا. slug (نفس slug المنشور), section (id القسم), poster (ملف في _src/videos/), video (mp4 في _src/videos/). النص والمصدر بيتاخدوا من content.json بالـ slug. شغّل node _src/build.js بعد الإضافة.",
   "videos": [
     {
+      "slug": "ayah-patience-prayer",
+      "section": "ayat",
+      "title": "استعينوا بالصبر والصلاة",
+      "source_line": "سورة البقرة: ١٥٣",
+      "ref": "القرآن الكريم، سورة البقرة: ١٥٣",
+      "source_url": "https://api.alquran.cloud/v1/ayah/2:153/quran-uthmani",
+      "duration_seconds": 18.32,
+      "poster": "ayah-patience-prayer-poster.jpg",
+      "video": "ayah-patience-prayer.mp4",
+      "audio": "recitation",
+      "audio_credit": "تلاوة: مشاري راشد العفاسي"
+    },
+    {
       "slug": "friday-best-day",
       "section": "mawiza",
       "title": "فضل يوم الجمعة",

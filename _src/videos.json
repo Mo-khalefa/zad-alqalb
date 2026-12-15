@@ -2,6 +2,19 @@
   "_note": "كل فيديو = عنصر هنا. slug (نفس slug المنشور), section (id القسم), poster (ملف في _src/videos/), video (mp4 في _src/videos/). النص والمصدر بيتاخدوا من content.json بالـ slug. شغّل node _src/build.js بعد الإضافة.",
   "videos": [
     {
+      "slug": "rajab-06-forgive-and-have-mercy",
+      "section": "dua",
+      "title": "السادس من رجب: رب اغفر وارحم",
+      "source_line": "سورة المؤمنون: ١١٨",
+      "ref": "القرآن الكريم، سورة المؤمنون: ١١٨",
+      "source_url": "https://quran.com/23/118",
+      "duration_seconds": 14.0,
+      "poster": "rajab-06-forgive-and-have-mercy-poster.jpg",
+      "video": "rajab-06-forgive-and-have-mercy.mp4",
+      "audio": "recitation",
+      "audio_credit": "تلاوة: مشاري راشد العفاسي"
+    },
+    {
       "slug": "rajab-05-we-wronged-ourselves",
       "section": "dua",
       "title": "الخامس من رجب: ربنا ظلمنا أنفسنا",

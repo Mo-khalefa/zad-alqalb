@@ -2,6 +2,78 @@
   "_note": "كل فيديو = عنصر هنا. slug (نفس slug المنشور), section (id القسم), poster (ملف في _src/videos/), video (mp4 في _src/videos/). النص والمصدر بيتاخدوا من content.json بالـ slug. شغّل node _src/build.js بعد الإضافة.",
   "videos": [
     {
+      "slug": "truthfulness",
+      "section": "mawiza",
+      "title": "الصدق يهدي إلى البر",
+      "source_line": "صحيح البخاري: ٦٠٩٤",
+      "ref": "صحيح البخاري، حديث 6094",
+      "source_url": "https://sunnah.com/bukhari:6094",
+      "duration_seconds": 33.04,
+      "poster": "truthfulness-poster.jpg",
+      "video": "truthfulness.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "attend-to-what-concerns-you",
+      "section": "hikma",
+      "title": "الاشتغال بما يعنيك",
+      "source_line": "ابن القيم، الفوائد: ص ٢٥٨",
+      "ref": "ابن قيم الجوزية، الفوائد، طبعة عطاءات العلم، ص 258",
+      "source_url": "https://shamela.ws/new.php/book/212/266",
+      "duration_seconds": 39.28,
+      "poster": "attend-to-what-concerns-you-poster.jpg",
+      "video": "attend-to-what-concerns-you.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "daily-istighfar",
+      "section": "adhkar",
+      "title": "الاستغفار كل يوم",
+      "source_line": "صحيح مسلم: ٢٧٠٢ أ",
+      "ref": "صحيح مسلم، حديث 2702a",
+      "source_url": "https://sunnah.com/muslim:2702a",
+      "duration_seconds": 36.52,
+      "poster": "daily-istighfar-poster.jpg",
+      "video": "daily-istighfar.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "dua-refuge-from-stinginess",
+      "section": "dua",
+      "title": "دعاء الاستعاذة من البخل والجبن",
+      "source_line": "صحيح البخاري: ٦٣٩٠",
+      "ref": "صحيح البخاري، حديث 6390",
+      "source_url": "https://sunnah.com/bukhari:6390",
+      "duration_seconds": 45.8,
+      "poster": "dua-refuge-from-stinginess-poster.jpg",
+      "video": "dua-refuge-from-stinginess.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "salawat-reward",
+      "section": "hadith",
+      "title": "فضل الصلاة على النبي ﷺ",
+      "source_line": "صحيح مسلم: ٤٠٨",
+      "ref": "صحيح مسلم، حديث 408",
+      "source_url": "https://sunnah.com/muslim:408",
+      "duration_seconds": 39.36,
+      "poster": "salawat-reward-poster.jpg",
+      "video": "salawat-reward.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "ayah-reconcile-believers",
+      "section": "ayat",
+      "title": "فأصلحوا بين أخويكم",
+      "source_line": "سورة الحجرات: ١٠",
+      "ref": "القرآن الكريم، سورة الحجرات: ١٠",
+      "source_url": "https://api.alquran.cloud/v1/ayah/49:10/quran-uthmani",
+      "duration_seconds": 21.08,
+      "poster": "ayah-reconcile-believers-poster.jpg",
+      "video": "ayah-reconcile-believers.mp4",
+      "audio": "voice-over"
+    },
+    {
       "slug": "rajab-06-forgive-and-have-mercy",
       "section": "dua",
       "title": "السادس من رجب: رب اغفر وارحم",

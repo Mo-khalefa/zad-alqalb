@@ -2,6 +2,66 @@
   "_note": "كل فيديو = عنصر هنا. slug (نفس slug المنشور), section (id القسم), poster (ملف في _src/videos/), video (mp4 في _src/videos/). النص والمصدر بيتاخدوا من content.json بالـ slug. شغّل node _src/build.js بعد الإضافة.",
   "videos": [
     {
+      "slug": "charity-is-proof",
+      "section": "mawiza",
+      "title": "الصلاة نور والصبر ضياء",
+      "source_line": "صحيح مسلم: ٢٢٣",
+      "ref": "صحيح مسلم، حديث 223",
+      "source_url": "https://sunnah.com/muslim:223",
+      "duration_seconds": 35.44,
+      "poster": "charity-is-proof-poster.jpg",
+      "video": "charity-is-proof.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "sincerity-and-praise",
+      "section": "hikma",
+      "title": "الإخلاص وحب الثناء",
+      "source_line": "ابن القيم، الفوائد: ص ١٤٩",
+      "ref": "ابن قيم الجوزية، الفوائد، طبعة دار الكتب العلمية، ص 149",
+      "source_url": "https://shamela.ws/new.php/book/6832/146",
+      "duration_seconds": 33.6,
+      "poster": "sincerity-and-praise-poster.jpg",
+      "video": "sincerity-and-praise.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "remembrance-when-stopping",
+      "section": "adhkar",
+      "title": "الذكر عند النزول في مكان",
+      "source_line": "صحيح مسلم: ٢٧٠٨ أ",
+      "ref": "صحيح مسلم، حديث 2708a",
+      "source_url": "https://sunnah.com/muslim:2708a",
+      "duration_seconds": 27.28,
+      "poster": "remembrance-when-stopping-poster.jpg",
+      "video": "remembrance-when-stopping.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "salawat-servant-messenger",
+      "section": "dua",
+      "title": "الصلاة على محمد عبد الله ورسوله",
+      "source_line": "صحيح البخاري: ٦٣٥٨",
+      "ref": "صحيح البخاري، حديث 6358",
+      "source_url": "https://sunnah.com/bukhari:6358",
+      "duration_seconds": 43.04,
+      "poster": "salawat-servant-messenger-poster.jpg",
+      "video": "salawat-servant-messenger.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "charity-on-each-joint",
+      "section": "hadith",
+      "title": "صدقة كل يوم",
+      "source_line": "صحيح مسلم: ١٠٠٩",
+      "ref": "صحيح مسلم، حديث 1009",
+      "source_url": "https://sunnah.com/muslim:1009",
+      "duration_seconds": 42.8,
+      "poster": "charity-on-each-joint-poster.jpg",
+      "video": "charity-on-each-joint.mp4",
+      "audio": "voice-over"
+    },
+    {
       "slug": "rajab-08-forgive-our-sins",
       "section": "dua",
       "title": "الثامن من رجب: اغفر لنا ذنوبنا",

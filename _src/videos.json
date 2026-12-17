@@ -2,6 +2,30 @@
   "_note": "كل فيديو = عنصر هنا. slug (نفس slug المنشور), section (id القسم), poster (ملف في _src/videos/), video (mp4 في _src/videos/). النص والمصدر بيتاخدوا من content.json بالـ slug. شغّل node _src/build.js بعد الإضافة.",
   "videos": [
     {
+      "slug": "rajab-08-forgive-our-sins",
+      "section": "dua",
+      "title": "الثامن من رجب: اغفر لنا ذنوبنا",
+      "source_line": "سورة آل عمران: ١٤٧",
+      "ref": "القرآن الكريم، سورة آل عمران: ١٤٧",
+      "source_url": "https://quran.com/3/147",
+      "duration_seconds": 36.52,
+      "poster": "rajab-08-forgive-our-sins-poster.jpg",
+      "video": "rajab-08-forgive-our-sins.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "ayah-restrain-anger",
+      "section": "ayat",
+      "title": "والكاظمين الغيظ والعافين عن الناس",
+      "source_line": "سورة آل عمران: ١٣٤",
+      "ref": "القرآن الكريم، سورة آل عمران: ١٣٤",
+      "source_url": "https://api.alquran.cloud/v1/ayah/3:134/quran-uthmani",
+      "duration_seconds": 25.64,
+      "poster": "ayah-restrain-anger-poster.jpg",
+      "video": "ayah-restrain-anger.mp4",
+      "audio": "voice-over"
+    },
+    {
       "slug": "rajab-07-no-burden-beyond-strength",
       "section": "dua",
       "title": "السابع من رجب: ربنا لا تحمل علينا إصرًا",

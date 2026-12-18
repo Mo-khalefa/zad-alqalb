@@ -2,6 +2,18 @@
   "_note": "كل فيديو = عنصر هنا. slug (نفس slug المنشور), section (id القسم), poster (ملف في _src/videos/), video (mp4 في _src/videos/). النص والمصدر بيتاخدوا من content.json بالـ slug. شغّل node _src/build.js بعد الإضافة.",
   "videos": [
     {
+      "slug": "ayah-honour-parents",
+      "section": "ayat",
+      "title": "وبالوالدين إحسانًا",
+      "source_line": "سورة الإسراء: ٢٣",
+      "ref": "القرآن الكريم، سورة الإسراء: ٢٣",
+      "source_url": "https://api.alquran.cloud/v1/ayah/17:23/quran-uthmani",
+      "duration_seconds": 42.92,
+      "poster": "ayah-honour-parents-poster.jpg",
+      "video": "ayah-honour-parents.mp4",
+      "audio": "voice-over"
+    },
+    {
       "slug": "charity-is-proof",
       "section": "mawiza",
       "title": "الصلاة نور والصبر ضياء",

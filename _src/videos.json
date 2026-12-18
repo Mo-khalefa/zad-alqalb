@@ -2,6 +2,18 @@
   "_note": "كل فيديو = عنصر هنا. slug (نفس slug المنشور), section (id القسم), poster (ملف في _src/videos/), video (mp4 في _src/videos/). النص والمصدر بيتاخدوا من content.json بالـ slug. شغّل node _src/build.js بعد الإضافة.",
   "videos": [
     {
+      "slug": "rajab-09-guidance-and-piety",
+      "section": "dua",
+      "title": "التاسع من رجب: الهدى والتقى والعفاف والغنى",
+      "source_line": "صحيح مسلم: ٢٧٢١ أ",
+      "ref": "صحيح مسلم، حديث 2721a",
+      "source_url": "https://sunnah.com/muslim:2721a",
+      "duration_seconds": 38.8,
+      "poster": "rajab-09-guidance-and-piety-poster.jpg",
+      "video": "rajab-09-guidance-and-piety.mp4",
+      "audio": "voice-over"
+    },
+    {
       "slug": "ayah-honour-parents",
       "section": "ayat",
       "title": "وبالوالدين إحسانًا",

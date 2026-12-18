@@ -2,6 +2,66 @@
   "_note": "كل فيديو = عنصر هنا. slug (نفس slug المنشور), section (id القسم), poster (ملف في _src/videos/), video (mp4 في _src/videos/). النص والمصدر بيتاخدوا من content.json بالـ slug. شغّل node _src/build.js بعد الإضافة.",
   "videos": [
     {
+      "slug": "no-one-enters-by-works",
+      "section": "mawiza",
+      "title": "لن يدخل أحدًا عمله الجنة",
+      "source_line": "صحيح البخاري: ٥٦٧٣",
+      "ref": "صحيح البخاري، حديث 5673",
+      "source_url": "https://sunnah.com/bukhari:5673",
+      "duration_seconds": 38.6,
+      "poster": "no-one-enters-by-works-poster.jpg",
+      "video": "no-one-enters-by-works.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "perfection-of-delight",
+      "section": "hikma",
+      "title": "كمال اللذة",
+      "source_line": "ابن القيم، الفوائد: ص ١٥٠",
+      "ref": "ابن قيم الجوزية، الفوائد، طبعة دار الكتب العلمية، ص 150",
+      "source_url": "https://shamela.ws/new.php/book/6832/147",
+      "duration_seconds": 38.08,
+      "poster": "perfection-of-delight-poster.jpg",
+      "video": "perfection-of-delight.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "dhikr-alive-and-dead",
+      "section": "adhkar",
+      "title": "مثل الذي يذكر ربه",
+      "source_line": "صحيح البخاري: ٦٤٠٧",
+      "ref": "صحيح البخاري، حديث 6407",
+      "source_url": "https://sunnah.com/bukhari:6407",
+      "duration_seconds": 37.48,
+      "poster": "dhikr-alive-and-dead-poster.jpg",
+      "video": "dhikr-alive-and-dead.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "dua-refuge-from-four",
+      "section": "dua",
+      "title": "الاستعاذة من أربع",
+      "source_line": "صحيح البخاري: ٦٣٧٧",
+      "ref": "صحيح البخاري، حديث 6377",
+      "source_url": "https://sunnah.com/bukhari:6377",
+      "duration_seconds": 41.36,
+      "poster": "dua-refuge-from-four-poster.jpg",
+      "video": "dua-refuge-from-four.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "friday-hour-of-mercy",
+      "section": "hadith",
+      "title": "ساعة في يوم الجمعة",
+      "source_line": "صحيح البخاري: ٩٣٥",
+      "ref": "صحيح البخاري، حديث 935",
+      "source_url": "https://sunnah.com/bukhari:935",
+      "duration_seconds": 36.68,
+      "poster": "friday-hour-of-mercy-poster.jpg",
+      "video": "friday-hour-of-mercy.mp4",
+      "audio": "voice-over"
+    },
+    {
       "slug": "rajab-09-guidance-and-piety",
       "section": "dua",
       "title": "التاسع من رجب: الهدى والتقى والعفاف والغنى",

@@ -2,6 +2,66 @@
   "_note": "كل فيديو = عنصر هنا. slug (نفس slug المنشور), section (id القسم), poster (ملف في _src/videos/), video (mp4 في _src/videos/). النص والمصدر بيتاخدوا من content.json بالـ slug. شغّل node _src/build.js بعد الإضافة.",
   "videos": [
     {
+      "slug": "do-not-envy",
+      "section": "mawiza",
+      "title": "لا تحاسدوا ولا تباغضوا",
+      "source_line": "صحيح مسلم: ٢٥٦٤",
+      "ref": "صحيح مسلم، حديث 2564",
+      "source_url": "https://sunnah.com/muslim:2564",
+      "duration_seconds": 28.04,
+      "poster": "do-not-envy-poster.jpg",
+      "video": "do-not-envy.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "inner-kindness",
+      "section": "hikma",
+      "title": "لطف الله الباطن",
+      "source_line": "ابن القيم، الفوائد: ص ٢٠٣",
+      "ref": "ابن قيم الجوزية، الفوائد، طبعة دار الكتب العلمية، ص 203",
+      "source_url": "https://shamela.ws/new.php/book/6832/200",
+      "duration_seconds": 27.32,
+      "poster": "inner-kindness-poster.jpg",
+      "video": "inner-kindness.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "dhikr-four-phrases",
+      "section": "adhkar",
+      "title": "سبحان الله والحمد لله",
+      "source_line": "صحيح مسلم: ٢٦٩٥",
+      "ref": "صحيح مسلم، حديث 2695",
+      "source_url": "https://sunnah.com/muslim:2695",
+      "duration_seconds": 29.84,
+      "poster": "dhikr-four-phrases-poster.jpg",
+      "video": "dhikr-four-phrases.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "dua-refuge-four-things",
+      "section": "dua",
+      "title": "الاستعاذة من أربع في الصلاة",
+      "source_line": "صحيح مسلم: ٥٨٨",
+      "ref": "صحيح مسلم، حديث 588",
+      "source_url": "https://sunnah.com/muslim:588",
+      "duration_seconds": 32.24,
+      "poster": "dua-refuge-four-things-poster.jpg",
+      "video": "dua-refuge-four-things.mp4",
+      "audio": "voice-over"
+    },
+    {
+      "slug": "halal-and-haram",
+      "section": "hadith",
+      "title": "الحلال بين والحرام بين",
+      "source_line": "صحيح البخاري: ٥٢",
+      "ref": "صحيح البخاري، حديث 52",
+      "source_url": "https://sunnah.com/bukhari:52",
+      "duration_seconds": 28.88,
+      "poster": "halal-and-haram-poster.jpg",
+      "video": "halal-and-haram.mp4",
+      "audio": "voice-over"
+    },
+    {
       "slug": "rajab-13-increase-my-knowledge",
       "section": "dua",
       "title": "الثالث عشر من رجب: رب زدني علمًا",
